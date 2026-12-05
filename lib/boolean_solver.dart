@@ -1,3 +1,5 @@
+import 'expr.dart';
+
 enum BooleanForm { sop, pos }
 
 class BooleanSolution {
@@ -48,9 +50,8 @@ class BooleanSolver {
     final input = source.replaceAll(RegExp(r'\s+'), '').toUpperCase();
     if (input.isEmpty) throw const FormatException('Escribe una expresión.');
 
-    final parser = _Parser(input);
-    final expression = parser.parse();
-    final variables = expression.variables.toList()..sort();
+    final expression = parseExpr(input);
+    final variables = expression.vars.toList()..sort();
     if (variables.length > 5) {
       throw const FormatException('Esta versión admite hasta 5 variables.');
     }
@@ -66,7 +67,7 @@ class BooleanSolver {
       final environment = {
         for (var i = 0; i < variables.length; i++) variables[i]: values[i],
       };
-      final output = expression.evaluate(environment);
+      final output = expression.eval(environment);
       rows.add(TruthRow(values, output));
       if (output) minterms.add(index);
     }
@@ -149,6 +150,15 @@ class BooleanSolver {
       form,
     );
   }
+
+  /// Expresión mínima para una lista de términos (minterms en SOP,
+  /// maxterms en POS) sin construir la solución completa.
+  static String minimalExpression({
+    required List<String> variables,
+    required List<int> terms,
+    required BooleanForm form,
+    List<int> dontCares = const [],
+  }) => _minimize(terms, variables, dontCares, form).expression;
 
   static BooleanSolution _buildSolution(
     String input,
@@ -493,143 +503,6 @@ class BooleanSolver {
         pattern[i] == '-' || pattern[i] == bits[i],
     ].every((matches) => matches);
   }
-}
-
-class _Parser {
-  _Parser(this.source);
-
-  final String source;
-  var position = 0;
-
-  _Expression parse() {
-    final expression = _parseOr();
-    if (position != source.length) {
-      throw FormatException('Símbolo inesperado: ${source[position]}.');
-    }
-    return expression;
-  }
-
-  _Expression _parseOr() {
-    var left = _parseXor();
-    while (_take('+') || _take('|')) {
-      left = _Binary(left, _parseXor(), (a, b) => a || b);
-    }
-    return left;
-  }
-
-  _Expression _parseXor() {
-    var left = _parseAnd();
-    while (_take('⊕') || _take('^')) {
-      left = _Binary(left, _parseAnd(), (a, b) => a != b);
-    }
-    return left;
-  }
-
-  _Expression _parseAnd() {
-    var left = _parseUnary();
-    while (true) {
-      if (_take('·') || _take('&') || _take('*')) {
-        left = _Binary(left, _parseUnary(), (a, b) => a && b);
-      } else if (_startsUnary) {
-        left = _Binary(left, _parseUnary(), (a, b) => a && b);
-      } else {
-        return left;
-      }
-    }
-  }
-
-  _Expression _parseUnary() {
-    if (_take('¬') || _take('!')) return _Not(_parseUnary());
-    var expression = _parsePrimary();
-    while (_take("'")) {
-      expression = _Not(expression);
-    }
-    return expression;
-  }
-
-  _Expression _parsePrimary() {
-    if (_take('(')) {
-      final expression = _parseOr();
-      if (!_take(')')) {
-        throw const FormatException('Falta cerrar un paréntesis.');
-      }
-      return expression;
-    }
-    if (position >= source.length) {
-      throw const FormatException('La expresión está incompleta.');
-    }
-    final token = source[position++];
-    if (RegExp(r'[A-Z]').hasMatch(token)) return _Variable(token);
-    if (token == '0' || token == '1') return _Constant(token == '1');
-    throw FormatException('Símbolo no válido: $token.');
-  }
-
-  bool get _startsUnary {
-    if (position >= source.length) return false;
-    return RegExp(r"[A-Z01(¬!]").hasMatch(source[position]);
-  }
-
-  bool _take(String token) {
-    if (position >= source.length || source[position] != token) return false;
-    position++;
-    return true;
-  }
-}
-
-abstract class _Expression {
-  bool evaluate(Map<String, bool> values);
-  Set<String> get variables;
-}
-
-class _Variable implements _Expression {
-  const _Variable(this.name);
-
-  final String name;
-
-  @override
-  bool evaluate(Map<String, bool> values) => values[name]!;
-
-  @override
-  Set<String> get variables => {name};
-}
-
-class _Constant implements _Expression {
-  const _Constant(this.value);
-
-  final bool value;
-
-  @override
-  bool evaluate(Map<String, bool> values) => value;
-
-  @override
-  Set<String> get variables => {};
-}
-
-class _Not implements _Expression {
-  const _Not(this.child);
-
-  final _Expression child;
-
-  @override
-  bool evaluate(Map<String, bool> values) => !child.evaluate(values);
-
-  @override
-  Set<String> get variables => child.variables;
-}
-
-class _Binary implements _Expression {
-  const _Binary(this.left, this.right, this.operation);
-
-  final _Expression left;
-  final _Expression right;
-  final bool Function(bool, bool) operation;
-
-  @override
-  bool evaluate(Map<String, bool> values) =>
-      operation(left.evaluate(values), right.evaluate(values));
-
-  @override
-  Set<String> get variables => {...left.variables, ...right.variables};
 }
 
 class _Implicant {
