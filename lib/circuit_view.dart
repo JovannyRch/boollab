@@ -58,7 +58,10 @@ class CircuitLayout {
   static const _margin = 20.0;
 
   static bool _hasBubble(GateType type) =>
-      type == GateType.not || type == GateType.nand || type == GateType.nor;
+      type == GateType.not ||
+      type == GateType.nand ||
+      type == GateType.nor ||
+      type == GateType.xnor;
 
   static double heightFor(Gate gate) => switch (gate.type) {
     GateType.input || GateType.constant => _inputSize.height,
@@ -203,7 +206,7 @@ class CircuitLayout {
     final y = rect.top + rect.height * (hop.pin + 1) / (count + 1);
     final inset = switch (gate.type) {
       GateType.or || GateType.nor => _orBackInset(rect, y),
-      GateType.xor => _orBackInset(rect, y),
+      GateType.xor || GateType.xnor => _orBackInset(rect, y),
       _ => 0.0,
     };
     return Offset(rect.left + inset, y);
@@ -363,7 +366,7 @@ class CircuitPainter extends CustomPainter {
     };
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
-    if (gate.type == GateType.xor) {
+    if (gate.type == GateType.xor || gate.type == GateType.xnor) {
       final back = Path()
         ..moveTo(body.left - 6, body.top)
         ..quadraticBezierTo(

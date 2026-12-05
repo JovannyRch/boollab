@@ -1,6 +1,6 @@
 import 'expr.dart';
 
-enum GateType { input, constant, not, and, or, xor, nand, nor, output }
+enum GateType { input, constant, not, and, or, xor, nand, nor, xnor, output }
 
 enum CircuitKind { common, nandOnly, norOnly }
 
@@ -56,9 +56,20 @@ class Circuit {
         GateType.xor => ins.fold(false, (acc, v) => acc != v),
         GateType.nand => !ins.every((v) => v),
         GateType.nor => !ins.any((v) => v),
+        GateType.xnor => !ins.fold(false, (acc, v) => acc != v),
       };
     }
     return result;
+  }
+
+  /// Una sola compuerta con sus entradas, para mostrar su símbolo.
+  static Circuit single(GateType type) {
+    final names = type == GateType.not ? ['A'] : ['A', 'B'];
+    final builder = _Builder(names);
+    builder.finish(
+      builder._add(type, [for (var i = 0; i < names.length; i++) i]),
+    );
+    return Circuit._(builder.gates);
   }
 
   /// Circuito con compuertas AND, OR, NOT y XOR que sigue la estructura de
