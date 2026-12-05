@@ -7,6 +7,7 @@ import 'history.dart';
 import 'history_screen.dart';
 import 'karnaugh_screen.dart';
 import 'learn_screen.dart';
+import 'simulator_screen.dart';
 import 'truth_table_screen.dart';
 import 'result_screen.dart';
 
@@ -134,6 +135,11 @@ class _HomeScreenState extends State<HomeScreen> {
       Icons.account_tree_outlined,
     ),
     _Tool(
+      'Simulador de circuitos',
+      'Arma tu circuito con interruptores, compuertas y LEDs',
+      Icons.developer_board_outlined,
+    ),
+    _Tool(
       'Sistemas numéricos',
       'Binario, octal, decimal, hexadecimal y operaciones',
       Icons.calculate_outlined,
@@ -162,7 +168,8 @@ class _HomeScreenState extends State<HomeScreen> {
     1 => _openKarnaugh(),
     2 => _open(TruthTableScreen(initial: _expression.text.trim())),
     3 => _openCircuit(),
-    4 => _open(const BaseCalculatorScreen()),
+    4 => _open(const SimulatorScreen()),
+    5 => _open(const BaseCalculatorScreen()),
     _ => _open(const LearnScreen()),
   };
 

@@ -201,12 +201,23 @@ class CircuitLayout {
   Offset _inPoint(_Hop hop) {
     final rect = _rectOf(hop.to);
     if (hop.to.isWaypoint) return Offset(rect.left, rect.top + 7);
-    final gate = hop.to.gate!;
-    final count = gate.inputs.length;
-    final y = rect.top + rect.height * (hop.pin + 1) / (count + 1);
-    final inset = switch (gate.type) {
-      GateType.or || GateType.nor => _orBackInset(rect, y),
-      GateType.xor || GateType.xnor => _orBackInset(rect, y),
+    return inputPin(
+      hop.to.gate!.type,
+      hop.to.gate!.inputs.length,
+      rect,
+      hop.pin,
+    );
+  }
+
+  /// Punto donde llega el cable a la entrada [pin] de una compuerta de
+  /// [count] entradas dibujada en [rect].
+  static Offset inputPin(GateType type, int count, Rect rect, int pin) {
+    final y = rect.top + rect.height * (pin + 1) / (count + 1);
+    final inset = switch (type) {
+      GateType.or ||
+      GateType.nor ||
+      GateType.xor ||
+      GateType.xnor => _orBackInset(rect, y),
       _ => 0.0,
     };
     return Offset(rect.left + inset, y);
@@ -216,6 +227,12 @@ class CircuitLayout {
     final t = (y - rect.top) / rect.height;
     return 10 * math.sin(t * math.pi);
   }
+
+  /// Esquina superior izquierda de cada compuerta en el dibujo, por id.
+  Map<int, Offset> get gatePositions => {
+    for (final node in _nodes)
+      if (!node.isWaypoint) node.gate!.id: _rectOf(node).topLeft,
+  };
 
   /// Rectángulos de los interruptores de entrada, para poder tocarlos.
   Map<String, Rect> get inputRects => {
@@ -275,11 +292,12 @@ class CircuitPainter extends CustomPainter {
         );
         continue;
       }
-      _drawGate(canvas, node.gate!, layout._rectOf(node), values[node.source]);
+      drawGate(canvas, node.gate!, layout._rectOf(node), values[node.source]);
     }
   }
 
-  void _drawGate(Canvas canvas, Gate gate, Rect rect, bool on) {
+  /// Dibuja una compuerta (o entrada, constante o salida) en [rect].
+  static void drawGate(Canvas canvas, Gate gate, Rect rect, bool on) {
     final fill = Paint()..color = Colors.white;
     final stroke = Paint()
       ..style = PaintingStyle.stroke
@@ -327,7 +345,7 @@ class CircuitPainter extends CustomPainter {
         canvas.drawCircle(center, rect.height / 2, stroke..color = _ink);
         _text(
           canvas,
-          'f',
+          gate.label.isEmpty ? 'f' : gate.label,
           center,
           size: 14,
           weight: FontWeight.w700,

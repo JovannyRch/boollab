@@ -24,10 +24,18 @@ Uso individual en telefono durante clases, estudio y resolucion de ejercicios.
 
 ## Capabilities and Constraints
 
-- Flutter para Android.
-- Flujos funcionales: simplificación SOP paso a paso, tabla de verdad y mapa de Karnaugh editable SOP/POS en orden Gray para 2 a 5 variables. Cada celda alterna entre 0, 1 y X y recalcula los grupos exactos en vivo.
-- Alcance futuro esperado: simplificacion, mapas de Karnaugh, tablas de verdad, circuitos logicos, conversiones numericas y aprendizaje.
-- El nombre provisional es "Algebra Booleana".
+- Flutter para Android. Interfaz en español; aún no hay traducciones.
+- Simplificador por leyes: cada paso nombra la ley (identidad, anulación, idempotencia, complemento, doble negación, De Morgan, absorción, simplificación, adyacencia, consenso, distributiva, XOR) y muestra el fragmento que cambia. Si las leyes locales no llegan a la forma mínima, el último paso usa implicantes primos y lo dice. El resultado se verifica contra la tabla de verdad.
+- SOP y POS mínimas (Quine–McCluskey) con el método tabular explicado.
+- Mapa de Karnaugh editable SOP/POS en orden Gray de 2 a 5 variables, con celdas 0/1/X.
+- Tabla de verdad independiente de hasta 6 variables: hasta 4 salidas, comparación de equivalencia y tabla editable con Σm, ΠM y formas mínimas.
+- Generador de circuitos común, solo NAND (NAND–NAND) y solo NOR (NOR–NOR), con costo en compuertas y entradas, zoom y simulación con interruptores.
+- Simulador libre con interruptores, LED y compuertas NOT, AND, OR, XOR, NAND, NOR y XNOR (de 2 a 4 entradas). Se guarda automáticamente y puede abrir cualquier circuito generado.
+- Sistemas numéricos: conversión entre binario, octal, decimal y hexadecimal con procedimiento (potencias y divisiones sucesivas), complemento a 2 en 8/16/32 bits y operaciones aritméticas y bit a bit.
+- Historial local automático y sección Aprender con compuertas, leyes con ejemplos resolubles y notación aceptada.
+- Notación de entrada: ¬ ! ~ ' para NOT; · * & . ∧ o yuxtaposición para AND; + | ∨ para OR; ⊕ ^ para XOR.
+- Pendiente frente al referente: compartir enlaces o imágenes, otros idiomas y operadores proposicionales → y ↔.
+- El nombre provisional es "Algebra Booleana" y el applicationId sigue siendo com.example.algebra_boleana.
 - Las herramientas aun no implementadas deben presentarse honestamente como proximas funciones.
 
 ## Brand Commitments

@@ -4,6 +4,7 @@ import 'boolean_solver.dart';
 import 'circuit.dart';
 import 'circuit_view.dart';
 import 'expr.dart';
+import 'simulator_screen.dart';
 
 /// Genera el circuito de una expresión y lo simula con interruptores.
 class CircuitScreen extends StatefulWidget {
@@ -185,6 +186,19 @@ class _CircuitScreenState extends State<CircuitScreen> {
                 const SizedBox(width: 10),
                 _Stat(label: 'Salida', value: output ? '1' : '0', on: output),
               ],
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SimulatorScreen(
+                    circuit: circuit,
+                    positions: _layout.gatePositions,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.developer_board_outlined),
+              label: const Text('Editar en el simulador'),
             ),
             const SizedBox(height: 20),
             Text('Entradas', style: theme.textTheme.titleMedium),
