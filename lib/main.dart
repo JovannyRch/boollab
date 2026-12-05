@@ -17,7 +17,10 @@ void main() {
 }
 
 class BooleanApp extends StatelessWidget {
-  const BooleanApp({super.key});
+  const BooleanApp({super.key, this.home = const HomeScreen()});
+
+  /// Pantalla inicial; se cambia en pruebas y vistas previas.
+  final Widget home;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +37,9 @@ class BooleanApp extends StatelessWidget {
           seedColor: ink,
           primary: ink,
           surface: canvas,
+          // Acento azul de la marca para chips, segmentos y botones tonales.
+          secondaryContainer: const Color(0xFFE6EFFE),
+          onSecondaryContainer: const Color(0xFF1D4ED8),
         ),
         textTheme: const TextTheme(
           headlineLarge: TextStyle(
@@ -90,7 +96,7 @@ class BooleanApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const HomeScreen(),
+      home: home,
     );
   }
 }

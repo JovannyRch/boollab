@@ -362,6 +362,9 @@ class TruthTableView extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         child: DataTable(
           columnSpacing: 22,
+          headingRowHeight: 42,
+          dataRowMinHeight: 36,
+          dataRowMaxHeight: 40,
           headingTextStyle: const TextStyle(
             fontWeight: FontWeight.w600,
             color: Color(0xFF111111),
