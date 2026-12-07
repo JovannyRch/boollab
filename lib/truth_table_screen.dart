@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'app_error.dart';
 import 'boolean_solver.dart';
 import 'circuit_screen.dart';
 import 'expr.dart';
 import 'karnaugh_screen.dart';
+import 'localization.dart';
 import 'result_screen.dart';
+import 'sharing.dart';
 
 const _maxVariables = 6;
 
@@ -21,15 +24,15 @@ class TruthTableScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(
-            'Tabla de verdad',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          title: Text(
+            context.l.truthTable,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           surfaceTintColor: Colors.transparent,
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
-              Tab(text: 'Expresiones'),
-              Tab(text: 'Tabla editable'),
+              Tab(text: context.l.tabExpressions),
+              Tab(text: context.l.tabEditable),
             ],
           ),
         ),
@@ -60,7 +63,7 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
   ];
   List<String> _variables = const [];
   List<Expr> _expressions = const [];
-  String? _error;
+  Object? _error;
 
   @override
   bool get wantKeepAlive => true;
@@ -86,14 +89,15 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
           if (field.text.trim().isNotEmpty) parseExpr(field.text),
       ];
       if (expressions.isEmpty) {
-        throw const FormatException('Escribe al menos una expresión.');
+        throw const AppError(AppErrorCode.atLeastOneExpression);
       }
       final variables = {
         for (final expression in expressions) ...expression.vars,
       }.toList()..sort();
       if (variables.length > _maxVariables) {
-        throw const FormatException(
-          'La tabla admite hasta $_maxVariables variables.',
+        throw const AppError(
+          AppErrorCode.tooManyVariables,
+          limit: _maxVariables,
         );
       }
       setState(() {
@@ -102,7 +106,7 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
         _error = null;
       });
     } on FormatException catch (error) {
-      setState(() => _error = error.message);
+      setState(() => _error = error);
     }
   }
 
@@ -110,6 +114,7 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
   Widget build(BuildContext context) {
     super.build(context);
     final theme = Theme.of(context);
+    final l = context.l;
     final columns = <String, List<bool?>>{
       for (var i = 0; i < _expressions.length; i++)
         'f${_expressions.length > 1 ? i + 1 : ''}': truthVector(
@@ -129,12 +134,16 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
             controller: _fields[i],
             textCapitalization: TextCapitalization.characters,
             decoration: InputDecoration(
-              labelText: _fields.length > 1 ? 'Salida f${i + 1}' : 'Expresión',
+              labelText: _fields.length > 1
+                  ? l.outputLabel(i + 1)
+                  : l.expression,
               hintText: i == 0 ? "A·B + ¬C" : "(A + B)'·C",
-              errorText: i == 0 ? _error : null,
+              errorText: i == 0 && _error != null
+                  ? errorText(l, _error!)
+                  : null,
               suffixIcon: _fields.length > 1
                   ? IconButton(
-                      tooltip: 'Quitar salida',
+                      tooltip: l.removeOutput,
                       icon: const Icon(Icons.close_rounded),
                       onPressed: () => setState(() {
                         _fields.removeAt(i).dispose();
@@ -154,10 +163,10 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
                 onPressed: () =>
                     setState(() => _fields.add(TextEditingController())),
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Agregar salida'),
+                label: Text(l.addOutput),
               ),
             const Spacer(),
-            FilledButton(onPressed: _calculate, child: const Text('Calcular')),
+            FilledButton(onPressed: _calculate, child: Text(l.calculate)),
           ],
         ),
         if (_expressions.isNotEmpty) ...[
@@ -166,8 +175,8 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
             _Banner(
               ok: equivalent,
               text: equivalent
-                  ? 'Las ${columns.length} salidas son equivalentes: coinciden en todas las filas.'
-                  : 'Las salidas no son equivalentes. Las filas resaltadas son donde difieren.',
+                  ? l.outputsEquivalent(columns.length)
+                  : l.outputsDiffer,
             ),
             const SizedBox(height: 12),
           ],
@@ -176,8 +185,17 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
             columns: columns,
             highlightDifferences: columns.length > 1,
           ),
+          const SizedBox(height: 8),
+          _ShareTableButton(
+            variables: _variables,
+            columns: columns,
+            definitions: [
+              for (var i = 0; i < _expressions.length; i++)
+                '${columns.keys.elementAt(i)} = ${show(_expressions[i])}',
+            ],
+          ),
           const SizedBox(height: 24),
-          Text('Formas mínimas', style: theme.textTheme.titleLarge),
+          Text(l.minimalForms, style: theme.textTheme.titleLarge),
           const SizedBox(height: 10),
           for (final entry in columns.entries)
             _FormsCard(
@@ -222,7 +240,7 @@ class _EditableTabState extends State<_EditableTab>
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
       children: [
-        Text('Variables', style: theme.textTheme.titleMedium),
+        Text(context.l.variables, style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         SegmentedButton<int>(
           showSelectedIcon: false,
@@ -237,21 +255,18 @@ class _EditableTabState extends State<_EditableTab>
           }),
         ),
         const SizedBox(height: 12),
-        Text(
-          'Toca un valor de f para alternar entre 0, 1 y X (no importa).',
-          style: theme.textTheme.bodyMedium,
-        ),
+        Text(context.l.editableHint, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           children: [
             ActionChip(
-              label: const Text('Todo en 0'),
+              label: Text(context.l.allZero),
               onPressed: () =>
                   setState(() => _values = List.filled(1 << _count, false)),
             ),
             ActionChip(
-              label: const Text('Todo en 1'),
+              label: Text(context.l.allOne),
               onPressed: () =>
                   setState(() => _values = List.filled(1 << _count, true)),
             ),
@@ -271,6 +286,8 @@ class _EditableTabState extends State<_EditableTab>
         ),
         const SizedBox(height: 24),
         _FormsCard(name: 'f', variables: _variables, values: _values),
+        const SizedBox(height: 8),
+        _ShareTableButton(variables: _variables, columns: {'f': _values}),
       ],
     );
   }
@@ -290,31 +307,11 @@ class _FormsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ones = [
-      for (var i = 0; i < values.length; i++)
-        if (values[i] == true) i,
-    ];
-    final zeros = [
-      for (var i = 0; i < values.length; i++)
-        if (values[i] == false) i,
-    ];
-    final dontCares = [
-      for (var i = 0; i < values.length; i++)
-        if (values[i] == null) i,
-    ];
-    final x = dontCares.isEmpty ? '' : ' + d(${dontCares.join(', ')})';
-    final sop = BooleanSolver.minimalExpression(
-      variables: variables,
-      terms: ones,
-      dontCares: dontCares,
-      form: BooleanForm.sop,
-    );
-    final pos = BooleanSolver.minimalExpression(
-      variables: variables,
-      terms: zeros,
-      dontCares: dontCares,
-      form: BooleanForm.pos,
-    );
+    final forms = _Forms.of(name, variables, values);
+    final ones = forms.ones;
+    final dontCares = forms.dontCares;
+    final sop = forms.sop;
+    final pos = forms.pos;
     final mapAvailable = variables.length >= 2 && variables.length <= 5;
 
     return Container(
@@ -327,21 +324,21 @@ class _FormsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Line('$name = Σm(${ones.join(', ')})$x'),
-          _Line('$name = ΠM(${zeros.join(', ')})$x'),
+          _Line(forms.sigma),
+          _Line(forms.pi),
           const SizedBox(height: 10),
-          const Text(
-            'SOP mínima',
-            style: TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
+          Text(
+            context.l.sopMinimal,
+            style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
           ),
           SelectableText(
             '$name = $sop',
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'POS mínima',
-            style: TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
+          Text(
+            context.l.posMinimal,
+            style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280)),
           ),
           SelectableText(
             '$name = $pos',
@@ -367,7 +364,7 @@ class _FormsCard extends StatelessWidget {
                     ),
                   ),
                   icon: const Icon(Icons.grid_view_rounded, size: 18),
-                  label: const Text('Mapa K'),
+                  label: Text(context.l.kmapShort),
                 ),
               OutlinedButton.icon(
                 onPressed: () => Navigator.of(context).push(
@@ -376,7 +373,7 @@ class _FormsCard extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.account_tree_outlined, size: 18),
-                label: const Text('Circuito'),
+                label: Text(context.l.circuit),
               ),
             ],
           ),
@@ -433,4 +430,105 @@ class _Banner extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// Σm, ΠM y formas mínimas de una columna de salida.
+class _Forms {
+  _Forms._(this.ones, this.dontCares, this.sigma, this.pi, this.sop, this.pos);
+
+  factory _Forms.of(String name, List<String> variables, List<bool?> values) {
+    List<int> where(bool? value) => [
+      for (var i = 0; i < values.length; i++)
+        if (values[i] == value) i,
+    ];
+    final ones = where(true);
+    final zeros = where(false);
+    final dontCares = where(null);
+    final x = dontCares.isEmpty ? '' : ' + d(${dontCares.join(', ')})';
+    return _Forms._(
+      ones,
+      dontCares,
+      '$name = Σm(${ones.join(', ')})$x',
+      '$name = ΠM(${zeros.join(', ')})$x',
+      BooleanSolver.minimalExpression(
+        variables: variables,
+        terms: ones,
+        dontCares: dontCares,
+        form: BooleanForm.sop,
+      ),
+      BooleanSolver.minimalExpression(
+        variables: variables,
+        terms: zeros,
+        dontCares: dontCares,
+        form: BooleanForm.pos,
+      ),
+    );
+  }
+
+  final List<int> ones;
+  final List<int> dontCares;
+  final String sigma;
+  final String pi;
+  final String sop;
+  final String pos;
+}
+
+/// Comparte la tabla y sus formas mínimas como texto o imagen.
+class _ShareTableButton extends StatelessWidget {
+  const _ShareTableButton({
+    required this.variables,
+    required this.columns,
+    this.definitions = const [],
+  });
+
+  final List<String> variables;
+  final Map<String, List<bool?>> columns;
+
+  /// Líneas "f1 = expresión" que preceden a la tabla.
+  final List<String> definitions;
+
+  List<String> _formLines(AppLocalizations l) => [
+    for (final entry in columns.entries) ...[
+      _Forms.of(entry.key, variables, entry.value).sigma,
+      '${l.sopMinimal}: ${entry.key} = ${_Forms.of(entry.key, variables, entry.value).sop}',
+      '${l.posMinimal}: ${entry.key} = ${_Forms.of(entry.key, variables, entry.value).pos}',
+    ],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Align(
+      alignment: Alignment.centerRight,
+      child: TextButton.icon(
+        icon: const Icon(Icons.share_rounded, size: 18),
+        label: Text(l.share),
+        onPressed: () {
+          final table = truthTableText(variables, columns);
+          Sharing.show(
+            context,
+            text: () => [
+              l.truthTable,
+              ...definitions,
+              '',
+              table,
+              '',
+              ..._formLines(l),
+            ].join('\n'),
+            image: () => renderCard(
+              lines: [
+                CardLine(l.truthTable, size: 13, muted: true),
+                for (final line in definitions)
+                  CardLine(line, size: 16, bold: true, gap: 2),
+                CardLine(table, size: 14, mono: true, gap: 14),
+                for (final line in _formLines(l)) CardLine(line, gap: 4),
+              ],
+              footer: l.shareFooter,
+            ),
+            fileName: 'tabla-de-verdad.png',
+          );
+        },
+      ),
+    );
+  }
 }

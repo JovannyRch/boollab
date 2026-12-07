@@ -1,6 +1,61 @@
 import 'boolean_solver.dart';
 import 'expr.dart';
 
+/// Nombre de una ley; la interfaz lo traduce.
+enum LawName {
+  constantNegation,
+  annulment,
+  identity,
+  xorConstant,
+  doubleNegation,
+  idempotence,
+  xorSelf,
+  complement,
+  absorption,
+  simplification,
+  adjacency,
+  consensus,
+  deMorgan,
+  xorNegation,
+  xorDefinition,
+  distributive,
+  minimalCover,
+}
+
+/// Ley aplicada en un paso, con su fórmula (igual en todos los idiomas).
+enum Law {
+  constantNegation(LawName.constantNegation, '¬0 = 1, ¬1 = 0'),
+  annulAnd(LawName.annulment, 'X·0 = 0'),
+  identityAnd(LawName.identity, 'X·1 = X'),
+  annulOr(LawName.annulment, 'X + 1 = 1'),
+  identityOr(LawName.identity, 'X + 0 = X'),
+  xorOne(LawName.xorConstant, 'X ⊕ 1 = ¬X'),
+  xorZero(LawName.xorConstant, 'X ⊕ 0 = X'),
+  doubleNegation(LawName.doubleNegation, '¬¬X = X'),
+  idempotentAnd(LawName.idempotence, 'X·X = X'),
+  idempotentOr(LawName.idempotence, 'X + X = X'),
+  xorSelf(LawName.xorSelf, 'X ⊕ X = 0'),
+  complementAnd(LawName.complement, 'X·¬X = 0'),
+  complementOr(LawName.complement, 'X + ¬X = 1'),
+  absorptionOr(LawName.absorption, 'X + X·Y = X'),
+  absorptionAnd(LawName.absorption, 'X·(X + Y) = X'),
+  simplificationOr(LawName.simplification, 'X + ¬X·Y = X + Y'),
+  simplificationAnd(LawName.simplification, 'X·(¬X + Y) = X·Y'),
+  adjacency(LawName.adjacency, 'X·P + ¬X·P = P·(X + ¬X) = P'),
+  consensus(LawName.consensus, 'X·Y + ¬X·Z + Y·Z = X·Y + ¬X·Z'),
+  deMorganAnd(LawName.deMorgan, '¬(X·Y) = ¬X + ¬Y'),
+  deMorganOr(LawName.deMorgan, '¬(X + Y) = ¬X·¬Y'),
+  xorNegation(LawName.xorNegation, '¬(X ⊕ Y) = X·Y + ¬X·¬Y'),
+  xorDefinition(LawName.xorDefinition, 'X ⊕ Y = X·¬Y + ¬X·Y'),
+  distributive(LawName.distributive, '(X + Y)·Z = X·Z + Y·Z'),
+  minimalCover(LawName.minimalCover, '');
+
+  const Law(this.kind, this.formula);
+
+  final LawName kind;
+  final String formula;
+}
+
 /// Un paso de simplificación algebraica: la ley aplicada, el fragmento que
 /// cambió y la expresión completa resultante.
 class LawStep {
@@ -11,7 +66,7 @@ class LawStep {
     required this.result,
   });
 
-  final String law;
+  final Law law;
   final String before;
   final String after;
   final String result;
@@ -36,7 +91,7 @@ class LawSimplification {
   final int combinations;
 }
 
-typedef _Rewrite = ({Expr before, Expr after, String law, Expr replacement});
+typedef _Rewrite = ({Expr before, Expr after, Law law, Expr replacement});
 typedef _Rule = _Rewrite? Function(Expr node);
 
 /// Simplifica aplicando leyes del álgebra de Boole una por una, como se haría
@@ -82,7 +137,7 @@ class LawSimplifier {
           !_sameFunction(current, original, variables)) {
         steps.add(
           LawStep(
-            law: 'Cobertura mínima (consenso / implicantes primos)',
+            law: Law.minimalCover,
             before: show(current),
             after: show(minimal),
             result: show(minimal),
@@ -172,7 +227,7 @@ class LawSimplifier {
   static _Rewrite _rewrite(
     Expr before,
     Expr after,
-    String law, {
+    Law law, {
     Expr? replacement,
   }) => (
     before: before,
@@ -191,27 +246,27 @@ class LawSimplifier {
   static _Rewrite? _constants(Expr node) {
     switch (node) {
       case Not(child: Const(:final value)):
-        return _rewrite(node, Const(!value), 'Negación de constante');
+        return _rewrite(node, Const(!value), Law.constantNegation);
       case And(:final items):
         if (items.any((item) => item == Const(false))) {
-          return _rewrite(node, Const(false), 'Anulación: X·0 = 0');
+          return _rewrite(node, Const(false), Law.annulAnd);
         }
         if (items.any((item) => item == Const(true))) {
           return _rewrite(
             node,
             and(items.where((item) => item != Const(true))),
-            'Identidad: X·1 = X',
+            Law.identityAnd,
           );
         }
       case Or(:final items):
         if (items.any((item) => item == Const(true))) {
-          return _rewrite(node, Const(true), 'Anulación: X + 1 = 1');
+          return _rewrite(node, Const(true), Law.annulOr);
         }
         if (items.any((item) => item == Const(false))) {
           return _rewrite(
             node,
             or(items.where((item) => item != Const(false))),
-            'Identidad: X + 0 = X',
+            Law.identityOr,
           );
         }
       case Xor(:final left, :final right):
@@ -220,7 +275,7 @@ class LawSimplifier {
             return _rewrite(
               node,
               constant.value ? Not(other) : other,
-              constant.value ? 'XOR con 1: X ⊕ 1 = ¬X' : 'XOR con 0: X ⊕ 0 = X',
+              constant.value ? Law.xorOne : Law.xorZero,
             );
           }
         }
@@ -232,7 +287,7 @@ class LawSimplifier {
 
   static _Rewrite? _doubleNegation(Expr node) =>
       node is Not && node.child is Not
-      ? _rewrite(node, (node.child as Not).child, 'Doble negación: ¬¬X = X')
+      ? _rewrite(node, (node.child as Not).child, Law.doubleNegation)
       : null;
 
   static _Rewrite? _idempotent(Expr node) {
@@ -243,21 +298,21 @@ class LawSimplifier {
     return _rewrite(
       node,
       node is And ? and(unique) : or(unique),
-      node is And ? 'Idempotencia: X·X = X' : 'Idempotencia: X + X = X',
+      node is And ? Law.idempotentAnd : Law.idempotentOr,
     );
   }
 
   static _Rewrite? _complement(Expr node) {
     if (node is Xor && node.left == node.right) {
-      return _rewrite(node, Const(false), 'XOR consigo mismo: X ⊕ X = 0');
+      return _rewrite(node, Const(false), Law.xorSelf);
     }
     if (node is! And && node is! Or) return null;
     final items = node is And ? node.items : (node as Or).items;
     final keys = items.toSet();
     if (!items.any((item) => keys.contains(_negate(item)))) return null;
     return node is And
-        ? _rewrite(node, Const(false), 'Complemento: X·¬X = 0')
-        : _rewrite(node, Const(true), 'Complemento: X + ¬X = 1');
+        ? _rewrite(node, Const(false), Law.complementAnd)
+        : _rewrite(node, Const(true), Law.complementOr);
   }
 
   /// X + X·Y = X   y su dual   X·(X + Y) = X
@@ -273,7 +328,7 @@ class LawSimplifier {
             return _rewrite(
               or([terms[i], terms[j]]),
               terms[i],
-              'Absorción: X + X·Y = X',
+              Law.absorptionOr,
               replacement: _without(terms, j),
             );
           }
@@ -289,7 +344,7 @@ class LawSimplifier {
             return _rewrite(
               and([items[i], sum]),
               items[i],
-              'Absorción: X·(X + Y) = X',
+              Law.absorptionAnd,
               replacement: and([
                 for (var k = 0; k < items.length; k++)
                   if (k != j) items[k],
@@ -321,7 +376,7 @@ class LawSimplifier {
             return _rewrite(
               or([terms[i], terms[j]]),
               or([terms[i], and(reduced)]),
-              'Simplificación: X + ¬X·Y = X + Y',
+              Law.simplificationOr,
               replacement: _without(terms, j, and(reduced)),
             );
           }
@@ -339,7 +394,7 @@ class LawSimplifier {
           return _rewrite(
             and([items[i], sum]),
             and([items[i], reduced]),
-            'Simplificación: X·(¬X + Y) = X·Y',
+            Law.simplificationAnd,
             replacement: and([...items]..[j] = reduced),
           );
         }
@@ -373,7 +428,7 @@ class LawSimplifier {
         return _rewrite(
           or([terms[i], terms[j]]),
           merged,
-          'Distributiva y complemento: X·P + ¬X·P = P·(X + ¬X) = P',
+          Law.adjacency,
           replacement: or(next),
         );
       }
@@ -403,7 +458,7 @@ class LawSimplifier {
               return _rewrite(
                 or([terms[i], terms[j], terms[k]]),
                 or([terms[i], terms[j]]),
-                'Consenso: X·Y + ¬X·Z + Y·Z = X·Y + ¬X·Z',
+                Law.consensus,
                 replacement: _without(terms, k),
               );
             }
@@ -420,12 +475,12 @@ class LawSimplifier {
       And(:final items) => _rewrite(
         node,
         or(items.map(Not.new)),
-        'De Morgan: ¬(X·Y) = ¬X + ¬Y',
+        Law.deMorganAnd,
       ),
       Or(:final items) => _rewrite(
         node,
         and(items.map(Not.new)),
-        'De Morgan: ¬(X + Y) = ¬X·¬Y',
+        Law.deMorganOr,
       ),
       Xor(:final left, :final right) => _rewrite(
         node,
@@ -433,7 +488,7 @@ class LawSimplifier {
           and([left, right]),
           and([_negate(left), _negate(right)]),
         ]),
-        'Negación de XOR: ¬(X ⊕ Y) = X·Y + ¬X·¬Y',
+        Law.xorNegation,
       ),
       _ => null,
     };
@@ -447,7 +502,7 @@ class LawSimplifier {
         and([node.left, _negate(node.right)]),
         and([_negate(node.left), node.right]),
       ]),
-      'Definición de XOR: X ⊕ Y = X·¬Y + ¬X·Y',
+      Law.xorDefinition,
     );
   }
 
@@ -471,7 +526,7 @@ class LawSimplifier {
       or([
         for (final term in sum.items) and([term, ...rest]),
       ]),
-      'Distributiva: (X + Y)·Z = X·Z + Y·Z',
+      Law.distributive,
     );
   }
 }

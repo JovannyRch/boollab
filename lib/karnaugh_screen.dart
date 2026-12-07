@@ -1,7 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'boolean_solver.dart';
 import 'circuit_screen.dart';
+import 'localization.dart';
+import 'sharing.dart';
 
 class KarnaughScreen extends StatefulWidget {
   const KarnaughScreen({super.key, required this.solution});
@@ -35,6 +40,7 @@ class KarnaughScreen extends StatefulWidget {
 class _KarnaughScreenState extends State<KarnaughScreen> {
   late BooleanSolution _solution;
   late List<String> _values;
+  final _mapKey = GlobalKey();
 
   @override
   void initState() {
@@ -48,6 +54,87 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
             ? '1'
             : '0',
     ];
+  }
+
+  String _groupTerms(BooleanGroup group) {
+    final targets = group.minterms.where(
+      (v) => !_solution.dontCares.contains(v),
+    );
+    final ignored = group.minterms.where(_solution.dontCares.contains);
+    return [
+      if (targets.isNotEmpty)
+        '${_solution.form == BooleanForm.sop ? 'm' : 'M'}(${targets.join(', ')})',
+      if (ignored.isNotEmpty) 'X(${ignored.join(', ')})',
+    ].join(' + ');
+  }
+
+  String _shareText(AppLocalizations l) => [
+    l.karnaughMap,
+    'f = ${_solution.input}',
+    '',
+    _solution.form == BooleanForm.sop ? l.kmapGroupsOnes : l.kmapGroupsZeros,
+    for (var i = 0; i < _solution.groups.length; i++)
+      'G${i + 1}: ${_groupTerms(_solution.groups[i])}  →  ${_solution.groups[i].expression}',
+    '',
+    '${l.result}: f = ${_solution.simplified}',
+  ].join('\n');
+
+  Future<Uint8List> _shareImage(AppLocalizations l) async {
+    final map = await captureImage(_mapKey);
+    final size = Size(map.width / 3, map.height / 3);
+    try {
+      return await renderCard(
+        lines: [
+          CardLine(l.karnaughMap, size: 13, muted: true),
+          CardLine('f = ${_solution.input}', size: 17, bold: true, gap: 2),
+        ],
+        contentSize: Size(
+          size.width,
+          size.height + 24.0 * (_solution.groups.length + 2),
+        ),
+        content: (canvas, _) {
+          canvas.drawImageRect(
+            map,
+            Offset.zero & Size(map.width.toDouble(), map.height.toDouble()),
+            Offset.zero & size,
+            Paint()..filterQuality = FilterQuality.high,
+          );
+          var y = size.height + 16;
+          for (var i = 0; i < _solution.groups.length; i++) {
+            final painter = TextPainter(
+              text: TextSpan(
+                text:
+                    'G${i + 1}: ${_groupTerms(_solution.groups[i])}  →  ${_solution.groups[i].expression}',
+                style: TextStyle(
+                  fontSize: 14,
+                  color:
+                      KarnaughScreen.groupTextColors[i %
+                          KarnaughScreen.groupTextColors.length],
+                ),
+              ),
+              textDirection: TextDirection.ltr,
+            )..layout(maxWidth: math.max(size.width, 420));
+            painter.paint(canvas, Offset(0, y));
+            y += 24;
+          }
+          final result = TextPainter(
+            text: TextSpan(
+              text: 'f = ${_solution.simplified}',
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF111111),
+              ),
+            ),
+            textDirection: TextDirection.ltr,
+          )..layout(maxWidth: math.max(size.width, 420));
+          result.paint(canvas, Offset(0, y + 4));
+        },
+        footer: l.shareFooter,
+      );
+    } finally {
+      map.dispose();
+    }
   }
 
   void _cycle(int minterm) {
@@ -85,20 +172,36 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
     final columnVariables = _solution.variables.take(columnBits).join();
     final rowVariables = _solution.variables.skip(columnBits).join();
 
+    final l = context.l;
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Mapa de Karnaugh',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l.karnaughMap,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         surfaceTintColor: Colors.transparent,
+        actions: [
+          IconButton(
+            tooltip: l.share,
+            icon: const Icon(Icons.share_rounded),
+            onPressed: () => Sharing.show(
+              context,
+              text: () => _shareText(l),
+              image: () => _shareImage(l),
+              fileName: 'mapa-karnaugh.png',
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         top: false,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
           children: [
-            Text('Tu expresión', style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              l.yourExpression,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: 6),
             SelectableText(
               'f = ${_solution.input}',
@@ -106,26 +209,17 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
             ),
             const SizedBox(height: 16),
             SegmentedButton<BooleanForm>(
-              segments: const [
-                ButtonSegment(
-                  value: BooleanForm.sop,
-                  label: Text('SOP · unos'),
-                ),
-                ButtonSegment(
-                  value: BooleanForm.pos,
-                  label: Text('POS · ceros'),
-                ),
+              segments: [
+                ButtonSegment(value: BooleanForm.sop, label: Text(l.sopOnes)),
+                ButtonSegment(value: BooleanForm.pos, label: Text(l.posZeros)),
               ],
               selected: {_solution.form},
               onSelectionChanged: (selection) => _recalculate(selection.single),
             ),
             const SizedBox(height: 24),
-            Text('Orden Gray', style: Theme.of(context).textTheme.titleLarge),
+            Text(l.grayOrder, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 6),
-            Text(
-              'Toca una celda para alternar 0, 1 y X (no importa). Los bordes opuestos también son vecinos.',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            Text(l.kmapHint, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 18),
             Center(
               child: ConstrainedBox(
@@ -133,18 +227,18 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'Filas $rowVariables · Columnas $columnVariables',
+                      l.kmapAxes(rowVariables, columnVariables),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     if (_solution.variables.length == 5) ...[
                       const SizedBox(height: 6),
-                      const Row(
+                      Row(
                         children: [
-                          Icon(Icons.swap_horiz_rounded, size: 18),
-                          SizedBox(width: 4),
+                          const Icon(Icons.swap_horiz_rounded, size: 18),
+                          const SizedBox(width: 4),
                           Expanded(
                             child: Text(
-                              'Desliza para ver las 32 celdas',
+                              l.kmapSwipe,
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -154,69 +248,75 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
                     const SizedBox(height: 8),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
-                      child: SizedBox(
-                        width: _solution.variables.length == 5 ? 418 : 340,
-                        child: Table(
-                          border: TableBorder.all(
-                            color: const Color(0xFFE5E7EB),
-                          ),
-                          defaultVerticalAlignment:
-                              TableCellVerticalAlignment.middle,
-                          children: [
-                            TableRow(
-                              decoration: const BoxDecoration(
-                                color: Color(0xFFF8F9FA),
+                      child: RepaintBoundary(
+                        key: _mapKey,
+                        child: ColoredBox(
+                          color: Colors.white,
+                          child: SizedBox(
+                            width: _solution.variables.length == 5 ? 418 : 340,
+                            child: Table(
+                              border: TableBorder.all(
+                                color: const Color(0xFFE5E7EB),
                               ),
+                              defaultVerticalAlignment:
+                                  TableCellVerticalAlignment.middle,
                               children: [
-                                const _MapHeader('↓ / →'),
-                                for (final code in columnCodes)
-                                  _MapHeader(code),
-                              ],
-                            ),
-                            for (
-                              var rowIndex = 0;
-                              rowIndex < rowCodes.length;
-                              rowIndex++
-                            )
-                              TableRow(
-                                children: [
-                                  _MapHeader(rowCodes[rowIndex]),
-                                  for (
-                                    var columnIndex = 0;
-                                    columnIndex < columnCodes.length;
-                                    columnIndex++
-                                  )
-                                    _MapCell(
-                                      minterm: int.parse(
-                                        '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
-                                        radix: 2,
-                                      ),
-                                      rowIndex: rowIndex,
-                                      columnIndex: columnIndex,
-                                      rowCodes: rowCodes,
-                                      columnCodes: columnCodes,
-                                      solution: _solution,
-                                      value:
-                                          _values[int.parse(
+                                TableRow(
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xFFF8F9FA),
+                                  ),
+                                  children: [
+                                    const _MapHeader('↓ / →'),
+                                    for (final code in columnCodes)
+                                      _MapHeader(code),
+                                  ],
+                                ),
+                                for (
+                                  var rowIndex = 0;
+                                  rowIndex < rowCodes.length;
+                                  rowIndex++
+                                )
+                                  TableRow(
+                                    children: [
+                                      _MapHeader(rowCodes[rowIndex]),
+                                      for (
+                                        var columnIndex = 0;
+                                        columnIndex < columnCodes.length;
+                                        columnIndex++
+                                      )
+                                        _MapCell(
+                                          minterm: int.parse(
                                             '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
                                             radix: 2,
-                                          )],
-                                      onTap: () => _cycle(
-                                        int.parse(
-                                          '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
-                                          radix: 2,
+                                          ),
+                                          rowIndex: rowIndex,
+                                          columnIndex: columnIndex,
+                                          rowCodes: rowCodes,
+                                          columnCodes: columnCodes,
+                                          solution: _solution,
+                                          value:
+                                              _values[int.parse(
+                                                '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
+                                                radix: 2,
+                                              )],
+                                          onTap: () => _cycle(
+                                            int.parse(
+                                              '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
+                                              radix: 2,
+                                            ),
+                                          ),
                                         ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                          ],
+                                    ],
+                                  ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'El mismo color en bordes opuestos indica que el grupo continúa al otro lado.',
+                      l.kmapWrapHint,
                       style: Theme.of(context).textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
@@ -226,7 +326,9 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
             ),
             const SizedBox(height: 32),
             Text(
-              'Grupos mínimos de ${_solution.form == BooleanForm.sop ? 'unos' : 'ceros'}',
+              _solution.form == BooleanForm.sop
+                  ? l.kmapGroupsOnes
+                  : l.kmapGroupsZeros,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 12),
@@ -238,7 +340,7 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  'No se requieren grupos. La función simplificada es ${_solution.simplified}.',
+                  l.kmapNoGroups(_solution.simplified),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               )
@@ -260,10 +362,7 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Resultado',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
+                  Text(l.result, style: Theme.of(context).textTheme.bodyMedium),
                   const SizedBox(height: 6),
                   SelectableText(
                     'f = ${_solution.simplified}',
@@ -284,7 +383,7 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
                 ),
               ),
               icon: const Icon(Icons.account_tree_outlined),
-              label: const Text('Ver circuito lógico'),
+              label: Text(l.viewCircuit),
             ),
           ],
         ),
@@ -373,9 +472,16 @@ class _MapCell extends StatelessWidget {
       excludeSemantics: true,
       button: true,
       onTap: onTap,
-      hint: 'Cambiar a $nextValue',
-      label:
-          'Minterm $minterm, $assignment, valor ${value == 'X' ? 'X, no importa' : value}${groups.isEmpty ? '' : ', grupos ${groups.map((group) => group + 1).join(', ')}'}',
+      hint: context.l.kmapCellHint(nextValue),
+      label: [
+        context.l.kmapCellLabel(
+          minterm,
+          assignment,
+          value == 'X' ? context.l.kmapDontCare : value,
+        ),
+        if (groups.isNotEmpty)
+          context.l.kmapCellGroups(groups.map((group) => group + 1).join(', ')),
+      ].join(', '),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 64),
         child: Material(

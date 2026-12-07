@@ -10,21 +10,21 @@ void main() {
   test('absorción', () {
     final result = run('A + A·B');
     expect(result.result, 'A');
-    expect(result.steps.single.law, startsWith('Absorción'));
+    expect(result.steps.single.law.kind, LawName.absorption);
     expect(result.verified, isTrue);
   });
 
   test('De Morgan y doble negación', () {
     final result = run('¬(¬A + ¬B)');
     expect(result.result, 'A·B');
-    expect(result.steps.first.law, startsWith('De Morgan'));
-    expect(result.steps.map((step) => step.law), contains(startsWith('Doble')));
+    expect(result.steps.first.law, Law.deMorganOr);
+    expect(result.steps.map((step) => step.law), contains(Law.doubleNegation));
   });
 
   test('adyacencia', () {
     final result = run("AB + AB'");
     expect(result.result, 'A');
-    expect(result.steps.single.law, startsWith('Distributiva y complemento'));
+    expect(result.steps.single.law, Law.adjacency);
   });
 
   test('simplificación X + ¬X·Y', () {
@@ -33,7 +33,7 @@ void main() {
 
   test('consenso conserva los demás términos', () {
     final result = run('AB + ¬AC + BC + D');
-    expect(result.steps.single.law, startsWith('Consenso'));
+    expect(result.steps.single.law, Law.consensus);
     expect(parseExpr(result.result), parseExpr('AB + ¬AC + D'));
   });
 

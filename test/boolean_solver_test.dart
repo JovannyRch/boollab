@@ -9,14 +9,11 @@ void main() {
     expect(solution.rows, hasLength(4));
     expect(solution.rows.where((row) => row.output), hasLength(2));
     expect(solution.groups.single.minterms, [2, 3]);
-    expect(
-      solution.steps.map((step) => step.detail).join('\n'),
-      contains('Distributiva'),
-    );
-    expect(
-      solution.steps.map((step) => step.detail).join('\n'),
-      contains('Complemento'),
-    );
+    final notes = solution.steps
+        .expand((step) => step.lines)
+        .map((l) => l.note);
+    expect(notes, contains(StepNote.distributive));
+    expect(notes, contains(StepNote.complement));
     expect(BooleanSolver.solve('A + ¬A').simplified, '1');
     expect(BooleanSolver.solve('A + B').simplified, 'B + A');
     expect(

@@ -1,0 +1,391 @@
+{
+  "@@locale": "es",
+  "appTitle": "Álgebra Booleana",
+  "homeHeadline": "Resuelve lógica sin\nsaltarte los pasos.",
+  "homeIntro": "Escribe una expresión y conviértela en una explicación que sí puedas estudiar.",
+  "expressionLabel": "Expresión booleana",
+  "opNegation": "Negación",
+  "opOpenParen": "Abrir paréntesis",
+  "opCloseParen": "Cerrar paréntesis",
+  "solveStepByStep": "Resolver paso a paso",
+  "recent": "Recientes",
+  "tools": "Herramientas",
+  "toolsIntro": "Todo lo que necesitas para practicar y comprobar tus ejercicios.",
+  "toolSimplify": "Simplificar expresiones",
+  "toolSimplifyDesc": "Leyes paso a paso, SOP y POS mínimas",
+  "toolKarnaugh": "Mapa de Karnaugh",
+  "toolKarnaughDesc": "Agrupa y minimiza de 2 a 5 variables",
+  "toolTruthTable": "Tabla de verdad",
+  "toolTruthTableDesc": "Varias salidas, equivalencias y tabla editable",
+  "toolCircuits": "Circuitos lógicos",
+  "toolCircuitsDesc": "Común, solo NAND o solo NOR, con simulación",
+  "toolSimulator": "Simulador de circuitos",
+  "toolSimulatorDesc": "Arma tu circuito con interruptores, compuertas y LEDs",
+  "toolNumbers": "Sistemas numéricos",
+  "toolNumbersDesc": "Binario, octal, decimal, hexadecimal y operaciones",
+  "toolLearn": "Aprender",
+  "toolLearnDesc": "Compuertas, leyes y notación",
+  "history": "Historial",
+  "language": "Idioma",
+  "languageSystem": "Idioma del sistema",
+  "emptyMapTitle": "Crear mapa vacío",
+  "emptyMapBody": "Elige cuántas variables tendrá la función.",
+  "variablesCount": "{count} variables",
+  "@variablesCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "errorEmptyExpression": "Escribe una expresión.",
+  "errorTooManyVariables": "Admite hasta {limit} variables.",
+  "@errorTooManyVariables": {
+    "placeholders": {
+      "limit": {}
+    }
+  },
+  "errorUnexpectedSymbol": "Símbolo inesperado: {symbol}.",
+  "@errorUnexpectedSymbol": {
+    "placeholders": {
+      "symbol": {}
+    }
+  },
+  "errorInvalidSymbol": "Símbolo no válido: {symbol}.",
+  "@errorInvalidSymbol": {
+    "placeholders": {
+      "symbol": {}
+    }
+  },
+  "errorMissingParenthesis": "Falta cerrar un paréntesis.",
+  "errorIncompleteExpression": "La expresión está incompleta.",
+  "errorMapVariables": "El mapa de Karnaugh requiere entre 2 y 5 variables.",
+  "errorInvalidTerms": "Los minterms deben ser válidos y no repetirse.",
+  "errorEmptyNumber": "Escribe un número.",
+  "errorInvalidDigit": "“{digit}” no es un dígito válido en esta base.",
+  "@errorInvalidDigit": {
+    "placeholders": {
+      "digit": {}
+    }
+  },
+  "errorBitwiseNegative": "Las operaciones bit a bit usan números no negativos.",
+  "errorDivisionByZero": "No se puede dividir entre cero.",
+  "errorShiftTooLarge": "Desplazamiento demasiado grande.",
+  "errorAtLeastOneExpression": "Escribe al menos una expresión.",
+  "solution": "Solución",
+  "copyResult": "Copiar resultado",
+  "resultCopied": "Resultado copiado",
+  "yourExpression": "Tu expresión",
+  "minimalSop": "Suma de productos mínima (SOP)",
+  "minimalPos": "Producto de sumas mínimo (POS)",
+  "viewCircuit": "Ver circuito lógico",
+  "lawSimplification": "Simplificación",
+  "lawsNone": "La expresión ya no admite simplificación con las leyes del álgebra de Boole.",
+  "lawsIntro": "Cada paso aplica una ley y muestra la parte que cambia.",
+  "tabularMethod": "Método tabular (Quine–McCluskey)",
+  "tabularIntro": "Comprueba el resultado con la forma canónica y los grupos.",
+  "truthTable": "Tabla de verdad",
+  "verified": "Comprobado: f = {result} coincide con tu expresión en las {count} combinaciones.",
+  "@verified": {
+    "placeholders": {
+      "result": {},
+      "count": {}
+    }
+  },
+  "stepOriginal": "Expresión original",
+  "stepEvaluate": "Evaluar combinaciones",
+  "stepEvaluateDetail": "La tabla prueba {count} combinaciones y conserva las filas cuya salida es {value}.",
+  "@stepEvaluateDetail": {
+    "placeholders": {
+      "count": {},
+      "value": {}
+    }
+  },
+  "stepCanonical": "Construir la forma canónica",
+  "stepGroup": "Simplificar el grupo {index}",
+  "@stepGroup": {
+    "placeholders": {
+      "index": {}
+    }
+  },
+  "stepMinimal": "Resultado mínimo",
+  "stepNoRedundant": "No quedan grupos redundantes.",
+  "stepPosGroup": "El grupo elimina las variables que cambian y conserva {term}.",
+  "@stepPosGroup": {
+    "placeholders": {
+      "term": {}
+    }
+  },
+  "noteDistributive": "Distributiva",
+  "noteComplement": "Complemento",
+  "noteIdentity": "Identidad",
+  "noteEliminated": "{variables} cambian y se eliminan por complemento",
+  "@noteEliminated": {
+    "placeholders": {
+      "variables": {}
+    }
+  },
+  "noteUnique": "No admite otra combinación.",
+  "lawConstantNegation": "Negación de constante",
+  "lawAnnulment": "Anulación",
+  "lawIdentity": "Identidad",
+  "lawXorConstant": "XOR con constante",
+  "lawDoubleNegation": "Doble negación",
+  "lawIdempotence": "Idempotencia",
+  "lawXorSelf": "XOR consigo mismo",
+  "lawComplement": "Complemento",
+  "lawAbsorption": "Absorción",
+  "lawAdjacency": "Distributiva y complemento",
+  "lawConsensus": "Consenso",
+  "lawDeMorgan": "De Morgan",
+  "lawXorNegation": "Negación de XOR",
+  "lawXorDefinition": "Definición de XOR",
+  "lawDistributive": "Distributiva",
+  "lawMinimalCover": "Cobertura mínima (consenso / implicantes primos)",
+  "lawCommutative": "Conmutativa",
+  "lawAssociative": "Asociativa",
+  "karnaughMap": "Mapa de Karnaugh",
+  "sopOnes": "SOP · unos",
+  "posZeros": "POS · ceros",
+  "grayOrder": "Orden Gray",
+  "kmapHint": "Toca una celda para alternar 0, 1 y X (no importa). Los bordes opuestos también son vecinos.",
+  "kmapAxes": "Filas {rows} · Columnas {columns}",
+  "@kmapAxes": {
+    "placeholders": {
+      "rows": {},
+      "columns": {}
+    }
+  },
+  "kmapSwipe": "Desliza para ver las 32 celdas",
+  "kmapWrapHint": "El mismo color en bordes opuestos indica que el grupo continúa al otro lado.",
+  "kmapGroupsOnes": "Grupos mínimos de unos",
+  "kmapGroupsZeros": "Grupos mínimos de ceros",
+  "kmapNoGroups": "No se requieren grupos. La función simplificada es {result}.",
+  "@kmapNoGroups": {
+    "placeholders": {
+      "result": {}
+    }
+  },
+  "result": "Resultado",
+  "kmapCellHint": "Cambiar a {value}",
+  "@kmapCellHint": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "kmapCellLabel": "Minterm {minterm}, {assignment}, valor {value}",
+  "@kmapCellLabel": {
+    "placeholders": {
+      "minterm": {},
+      "assignment": {},
+      "value": {}
+    }
+  },
+  "kmapDontCare": "X, no importa",
+  "kmapCellGroups": "grupos {groups}",
+  "@kmapCellGroups": {
+    "placeholders": {
+      "groups": {}
+    }
+  },
+  "logicCircuit": "Circuito lógico",
+  "circuitCommon": "Común",
+  "circuitNandOnly": "Solo NAND",
+  "circuitNorOnly": "Solo NOR",
+  "circuitSimplified": "Simplificada",
+  "circuitOriginal": "Original",
+  "circuitCommonSimplifiedDesc": "Suma de productos mínima con AND, OR y NOT.",
+  "circuitCommonOriginalDesc": "Sigue la estructura de la expresión tal como la escribiste.",
+  "circuitNandDesc": "Forma NAND–NAND: la suma de productos mínima con una sola clase de compuerta.",
+  "circuitNorDesc": "Forma NOR–NOR: el producto de sumas mínimo con una sola clase de compuerta.",
+  "circuitZoomHint": "Pellizca para hacer zoom. Toca una entrada para cambiar su valor.",
+  "statGates": "Compuertas",
+  "statInputs": "Entradas",
+  "statOutput": "Salida",
+  "editInSimulator": "Editar en el simulador",
+  "inputs": "Entradas",
+  "tabExpressions": "Expresiones",
+  "tabEditable": "Tabla editable",
+  "outputLabel": "Salida f{index}",
+  "@outputLabel": {
+    "placeholders": {
+      "index": {}
+    }
+  },
+  "expression": "Expresión",
+  "removeOutput": "Quitar salida",
+  "addOutput": "Agregar salida",
+  "calculate": "Calcular",
+  "outputsEquivalent": "Las {count} salidas son equivalentes: coinciden en todas las filas.",
+  "@outputsEquivalent": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "outputsDiffer": "Las salidas no son equivalentes. Las filas resaltadas son donde difieren.",
+  "minimalForms": "Formas mínimas",
+  "variables": "Variables",
+  "editableHint": "Toca un valor de f para alternar entre 0, 1 y X (no importa).",
+  "allZero": "Todo en 0",
+  "allOne": "Todo en 1",
+  "sopMinimal": "SOP mínima",
+  "posMinimal": "POS mínima",
+  "kmapShort": "Mapa K",
+  "circuit": "Circuito",
+  "numberSystems": "Sistemas numéricos",
+  "tabConvert": "Convertir",
+  "tabOperate": "Operar",
+  "baseBinary": "Binario",
+  "baseOctal": "Octal",
+  "baseDecimal": "Decimal",
+  "baseHex": "Hexadecimal",
+  "numberIn": "Número en {base}",
+  "@numberIn": {
+    "placeholders": {
+      "base": {}
+    }
+  },
+  "procedure": "Procedimiento",
+  "toDecimal": "{base} → decimal (potencias de {radix})",
+  "@toDecimal": {
+    "placeholders": {
+      "base": {},
+      "radix": {}
+    }
+  },
+  "fromDecimal": "Decimal → {base} (divisiones entre {radix})",
+  "@fromDecimal": {
+    "placeholders": {
+      "base": {},
+      "radix": {}
+    }
+  },
+  "twosComplement": "Complemento a 2",
+  "bitsCount": "{count} bits",
+  "@bitsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "twosNegative": "Se invierten los bits de {value} y se suma 1.",
+  "@twosNegative": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "twosPositive": "Positivo: el bit de signo es 0.",
+  "twosOutOfRange": "No cabe en {bits} bits (rango {min} a {max}).",
+  "@twosOutOfRange": {
+    "placeholders": {
+      "bits": {},
+      "min": {},
+      "max": {}
+    }
+  },
+  "firstNumber": "Primer número",
+  "secondNumber": "Segundo número",
+  "shiftPositions": "Posiciones (decimal)",
+  "remainderLine": "Residuo: {value}",
+  "@remainderLine": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "bitwise": "Bit a bit",
+  "copyValue": "Copiar {base}",
+  "@copyValue": {
+    "placeholders": {
+      "base": {}
+    }
+  },
+  "valueCopied": "{base} copiado",
+  "@valueCopied": {
+    "placeholders": {
+      "base": {}
+    }
+  },
+  "divisionLine": "{dividend} ÷ {radix} = {quotient}   residuo {remainder}",
+  "@divisionLine": {
+    "placeholders": {
+      "dividend": {},
+      "radix": {},
+      "quotient": {},
+      "remainder": {}
+    }
+  },
+  "remaindersUp": "Residuos de abajo hacia arriba: {digits}",
+  "@remaindersUp": {
+    "placeholders": {
+      "digits": {}
+    }
+  },
+  "opAdd": "Suma",
+  "opSubtract": "Resta",
+  "opMultiply": "Multiplicación",
+  "opDivide": "División entera",
+  "opBitwise": "{name} bit a bit",
+  "@opBitwise": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "opShiftLeft": "Desplazar a la izquierda",
+  "opShiftRight": "Desplazar a la derecha",
+  "historyClearTitle": "¿Borrar todo el historial?",
+  "cannotUndo": "Esta acción no se puede deshacer.",
+  "cancel": "Cancelar",
+  "delete": "Borrar",
+  "clearAll": "Borrar todo",
+  "historyEmpty": "Aquí aparecerán las expresiones que resuelvas. Se guardan automáticamente en tu teléfono.",
+  "learn": "Aprender",
+  "logicGates": "Compuertas lógicas",
+  "gatesHint": "Toca una compuerta para ver su tabla de verdad.",
+  "booleanLaws": "Leyes del álgebra de Boole",
+  "lawsHint": "Cada ley trae un ejemplo que puedes resolver paso a paso.",
+  "notation": "Notación aceptada",
+  "tryIt": "Probar",
+  "constants": "Constantes",
+  "gateNotDesc": "Invierte la entrada: 1 se vuelve 0 y 0 se vuelve 1.",
+  "gateAndDesc": "Vale 1 solo si todas sus entradas valen 1.",
+  "gateOrDesc": "Vale 1 si al menos una entrada vale 1.",
+  "gateXorDesc": "Vale 1 cuando las entradas son distintas.",
+  "gateNandDesc": "AND negada. Es universal: con ella se construye cualquier circuito.",
+  "gateNorDesc": "OR negada. También es universal.",
+  "gateXnorDesc": "XOR negada: vale 1 cuando las entradas son iguales.",
+  "simulator": "Simulador",
+  "replaceBoardTitle": "¿Reemplazar el tablero?",
+  "replaceBoardBody": "El simulador tiene un circuito guardado. Si cargas el nuevo, se perderá.",
+  "keep": "Conservar",
+  "replace": "Reemplazar",
+  "removeConnections": "Quitar sus conexiones",
+  "deletePart": "Eliminar pieza",
+  "clearBoardTitle": "¿Vaciar el tablero?",
+  "clearBoardBody": "Se quitarán todas las piezas.",
+  "clear": "Vaciar",
+  "partSwitch": "Interruptor",
+  "partLed": "LED",
+  "partConstant": "Constante",
+  "partGate": "Compuerta {name}",
+  "@partGate": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "howToUse": "Cómo usarlo",
+  "howToUseTitle": "Cómo usar el simulador",
+  "howToUseBody": "• Agrega piezas desde la barra inferior.\n• Arrastra una pieza para moverla.\n• Toca la salida de una pieza (derecha) y luego una entrada (izquierda) para conectarlas.\n• Toca una entrada conectada para soltar su cable.\n• Toca un interruptor para cambiar su valor.\n• Mantén presionada una pieza para cambiar sus entradas o eliminarla.\n• Pellizca para hacer zoom y arrastra el fondo para moverte.\n\nEl tablero se guarda automáticamente.",
+  "gotIt": "Entendido",
+  "clearBoard": "Vaciar tablero",
+  "wireHint": "Toca la entrada a la que quieres conectar el cable.",
+  "simulatorEmpty": "Agrega interruptores, compuertas y un LED desde la barra inferior para empezar.",
+  "addPart": "Agregar {name}",
+  "@addPart": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "share": "Compartir",
+  "shareText": "Compartir como texto",
+  "shareImage": "Compartir como imagen",
+  "shareFooter": "Resuelto con Álgebra Booleana",
+  "shareError": "No se pudo compartir.",
+  "stepsHeading": "Pasos"
+}

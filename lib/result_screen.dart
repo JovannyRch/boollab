@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'boolean_solver.dart';
 import 'circuit_screen.dart';
 import 'laws.dart';
+import 'localization.dart';
+import 'sharing.dart';
 
 /// Solución de una expresión: leyes paso a paso, formas mínimas, método
 /// tabular, tabla de verdad y acceso al circuito.
@@ -12,9 +14,68 @@ class ResultScreen extends StatelessWidget {
 
   final BooleanSolution solution;
 
+  String _shareText(AppLocalizations l, LawSimplification laws, String pos) {
+    final buffer = StringBuffer()
+      ..writeln('f = ${laws.original}')
+      ..writeln()
+      ..writeln('${l.minimalSop}: f = ${solution.simplified}')
+      ..writeln('${l.minimalPos}: f = $pos');
+    if (laws.steps.isNotEmpty) {
+      buffer
+        ..writeln()
+        ..writeln('${l.lawSimplification}:');
+      for (var i = 0; i < laws.steps.length; i++) {
+        final step = laws.steps[i];
+        buffer
+          ..writeln('${i + 1}. ${lawLabel(l, step.law)}')
+          ..writeln('   ${step.before}  →  ${step.after}')
+          ..writeln('   = ${step.result}');
+      }
+    }
+    if (laws.verified) {
+      buffer
+        ..writeln()
+        ..writeln('✓ ${l.verified(laws.result, laws.combinations)}');
+    }
+    buffer
+      ..writeln()
+      ..writeln('${l.truthTable}:')
+      ..write(
+        truthTableText(solution.variables, {
+          'f': [for (final row in solution.rows) row.output],
+        }),
+      );
+    return buffer.toString();
+  }
+
+  Future<Uint8List> _shareImage(
+    AppLocalizations l,
+    LawSimplification laws,
+    String pos,
+  ) => renderCard(
+    lines: [
+      CardLine(l.yourExpression, size: 13, muted: true),
+      CardLine('f = ${laws.original}', size: 17, bold: true, gap: 2),
+      CardLine(l.minimalSop, size: 13, muted: true, gap: 18),
+      CardLine('f = ${solution.simplified}', size: 24, bold: true, gap: 2),
+      CardLine(l.minimalPos, size: 13, muted: true, gap: 10),
+      CardLine('f = $pos', size: 17, bold: true, gap: 2),
+      if (laws.steps.isNotEmpty)
+        CardLine(l.lawSimplification, size: 16, bold: true, gap: 22),
+      for (var i = 0; i < laws.steps.length; i++) ...[
+        CardLine('${i + 1}. ${lawLabel(l, laws.steps[i].law)}', bold: true),
+        CardLine('= ${laws.steps[i].result}', muted: true, gap: 2),
+      ],
+      if (laws.verified)
+        CardLine('✓ ${l.verified(laws.result, laws.combinations)}', gap: 16),
+    ],
+    footer: l.shareFooter,
+  );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l = context.l;
     final laws = LawSimplifier.simplify(solution.input);
     final pos = BooleanSolver.minimalExpression(
       variables: solution.variables,
@@ -27,23 +88,31 @@ class ResultScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Solución',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l.solution,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         surfaceTintColor: Colors.transparent,
         actions: [
           IconButton(
-            tooltip: 'Copiar resultado',
+            tooltip: l.copyResult,
             icon: const Icon(Icons.copy_rounded),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: solution.simplified));
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  const SnackBar(content: Text('Resultado copiado')),
-                );
+                ..showSnackBar(SnackBar(content: Text(l.resultCopied)));
             },
+          ),
+          IconButton(
+            tooltip: l.share,
+            icon: const Icon(Icons.share_rounded),
+            onPressed: () => Sharing.show(
+              context,
+              text: () => _shareText(l, laws, pos),
+              image: () => _shareImage(l, laws, pos),
+              fileName: 'solucion.png',
+            ),
           ),
         ],
       ),
@@ -52,7 +121,7 @@ class ResultScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
           children: [
-            Text('Tu expresión', style: theme.textTheme.bodyMedium),
+            Text(l.yourExpression, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 6),
             SelectableText(
               'f = ${laws.original}',
@@ -60,9 +129,9 @@ class ResultScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             _ResultCard(
-              badge: 'Suma de productos mínima (SOP)',
+              badge: l.minimalSop,
               expression: solution.simplified,
-              secondaryLabel: 'Producto de sumas mínimo (POS)',
+              secondaryLabel: l.minimalPos,
               secondary: pos,
             ),
             const SizedBox(height: 12),
@@ -73,15 +142,13 @@ class ResultScreen extends StatelessWidget {
                 ),
               ),
               icon: const Icon(Icons.account_tree_outlined),
-              label: const Text('Ver circuito lógico'),
+              label: Text(l.viewCircuit),
             ),
             const SizedBox(height: 36),
-            Text('Simplificación con leyes', style: theme.textTheme.titleLarge),
+            Text(l.lawSimplification, style: theme.textTheme.titleLarge),
             const SizedBox(height: 6),
             Text(
-              laws.steps.isEmpty
-                  ? 'La expresión ya no admite simplificación con las leyes del álgebra de Boole.'
-                  : 'Cada paso aplica una ley y muestra la parte que cambia.',
+              laws.steps.isEmpty ? l.lawsNone : l.lawsIntro,
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 18),
@@ -96,21 +163,25 @@ class ResultScreen extends StatelessWidget {
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: const EdgeInsets.only(top: 8),
                 title: Text(
-                  'Método tabular (Quine–McCluskey)',
+                  l.tabularMethod,
                   style: theme.textTheme.titleMedium,
                 ),
                 subtitle: Text(
-                  'Comprueba el resultado con la forma canónica y los grupos.',
+                  l.tabularIntro,
                   style: theme.textTheme.bodyMedium,
                 ),
                 children: [
                   for (var i = 0; i < solution.steps.length; i++)
-                    _StepRow(number: i + 1, step: solution.steps[i]),
+                    _StepRow(
+                      number: i + 1,
+                      step: solution.steps[i],
+                      form: solution.form,
+                    ),
                 ],
               ),
             ),
             const SizedBox(height: 24),
-            Text('Tabla de verdad', style: theme.textTheme.titleLarge),
+            Text(l.truthTable, style: theme.textTheme.titleLarge),
             const SizedBox(height: 12),
             TruthTableView(
               variables: solution.variables,
@@ -233,7 +304,10 @@ class _LawRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(step.law, style: theme.textTheme.titleMedium),
+                Text(
+                  lawLabel(context.l, step.law),
+                  style: theme.textTheme.titleMedium,
+                ),
                 const SizedBox(height: 4),
                 Text(
                   '${step.before}  →  ${step.after}',
@@ -277,7 +351,7 @@ class _Verified extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Comprobado: f = $result coincide con tu expresión en las $combinations combinaciones.',
+              context.l.verified(result, combinations),
               style: const TextStyle(color: Color(0xFF065F46), height: 1.4),
             ),
           ),
@@ -288,10 +362,15 @@ class _Verified extends StatelessWidget {
 }
 
 class _StepRow extends StatelessWidget {
-  const _StepRow({required this.number, required this.step});
+  const _StepRow({
+    required this.number,
+    required this.step,
+    required this.form,
+  });
 
   final int number;
   final SolutionStep step;
+  final BooleanForm form;
 
   @override
   Widget build(BuildContext context) {
@@ -307,12 +386,12 @@ class _StepRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  step.title,
+                  stepTitle(context.l, step),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  step.detail,
+                  stepDetail(context.l, step, form),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],

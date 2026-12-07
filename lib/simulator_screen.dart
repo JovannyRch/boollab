@@ -1,10 +1,13 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'circuit.dart';
 import 'circuit_view.dart';
+import 'localization.dart';
+import 'sharing.dart';
 import 'simulator.dart';
 
 const _accent = Color(0xFF2563EB);
@@ -66,18 +69,16 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
           (await showDialog<bool>(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('¿Reemplazar el tablero?'),
-                  content: const Text(
-                    'El simulador tiene un circuito guardado. Si cargas el nuevo, se perderá.',
-                  ),
+                  title: Text(context.l.replaceBoardTitle),
+                  content: Text(context.l.replaceBoardBody),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context, false),
-                      child: const Text('Conservar'),
+                      child: Text(context.l.keep),
                     ),
                     FilledButton(
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Reemplazar'),
+                      child: Text(context.l.replace),
                     ),
                   ],
                 ),
@@ -236,12 +237,12 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                _name(part.type),
+                partName(context.l, part.type),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 16),
               if (SimPart.canResize(part.type)) ...[
-                const Text('Entradas'),
+                Text(context.l.inputs),
                 const SizedBox(height: 8),
                 SegmentedButton<int>(
                   showSelectedIcon: false,
@@ -268,7 +269,7 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
                   Navigator.pop(context);
                 },
                 icon: const Icon(Icons.link_off_rounded),
-                label: const Text('Quitar sus conexiones'),
+                label: Text(context.l.removeConnections),
               ),
               const SizedBox(height: 8),
               FilledButton.icon(
@@ -282,7 +283,7 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
                   Navigator.pop(context);
                 },
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: const Text('Eliminar pieza'),
+                label: Text(context.l.deletePart),
               ),
             ],
           ),
@@ -303,16 +304,16 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('¿Vaciar el tablero?'),
-        content: const Text('Se quitarán todas las piezas.'),
+        title: Text(context.l.clearBoardTitle),
+        content: Text(context.l.clearBoardBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
+            child: Text(context.l.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Vaciar'),
+            child: Text(context.l.clear),
           ),
         ],
       ),
@@ -324,52 +325,69 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
     }
   }
 
-  static String _name(GateType type) => switch (type) {
-    GateType.input => 'Interruptor',
-    GateType.output => 'LED',
-    GateType.constant => 'Constante',
-    _ => 'Compuerta ${type.name.toUpperCase()}',
-  };
+  /// Imagen del tablero recortada al área que ocupan las piezas.
+  Future<Uint8List> _boardImage(AppLocalizations l, Map<int, bool> values) {
+    var bounds = rectOf(_board.parts.first);
+    for (final part in _board.parts) {
+      bounds = bounds.expandToInclude(rectOf(part).inflate(10));
+    }
+    bounds = bounds.inflate(16);
+    return renderCard(
+      lines: [CardLine(l.toolSimulator, size: 13, muted: true)],
+      contentSize: bounds.size,
+      content: (canvas, size) => _BoardPainter(
+        board: _board,
+        values: values,
+        offset: -bounds.topLeft,
+        scale: 1,
+        pending: null,
+      ).paint(canvas, size),
+      footer: l.shareFooter,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final values = _board.simulate();
+    final l = context.l;
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Simulador',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l.simulator,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         surfaceTintColor: Colors.transparent,
         actions: [
           IconButton(
-            tooltip: 'Cómo usarlo',
+            tooltip: l.share,
+            icon: const Icon(Icons.share_rounded),
+            onPressed: _board.parts.isEmpty
+                ? null
+                : () => Sharing.show(
+                    context,
+                    image: () => _boardImage(l, values),
+                    fileName: 'simulador.png',
+                  ),
+          ),
+          IconButton(
+            tooltip: l.howToUse,
             icon: const Icon(Icons.help_outline_rounded),
             onPressed: () => showDialog<void>(
               context: context,
               builder: (context) => AlertDialog(
-                title: const Text('Cómo usar el simulador'),
-                content: const Text(
-                  '• Agrega piezas desde la barra inferior.\n'
-                  '• Arrastra una pieza para moverla.\n'
-                  '• Toca la salida de una pieza (derecha) y luego una entrada (izquierda) para conectarlas.\n'
-                  '• Toca una entrada conectada para soltar su cable.\n'
-                  '• Toca un interruptor para cambiar su valor.\n'
-                  '• Mantén presionada una pieza para cambiar sus entradas o eliminarla.\n'
-                  '• Pellizca para hacer zoom y arrastra el fondo para moverte.\n\n'
-                  'El tablero se guarda automáticamente.',
-                ),
+                title: Text(context.l.howToUseTitle),
+                content: Text(context.l.howToUseBody),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Entendido'),
+                    child: Text(context.l.gotIt),
                   ),
                 ],
               ),
             ),
           ),
           IconButton(
-            tooltip: 'Vaciar tablero',
+            tooltip: l.clearBoard,
             icon: const Icon(Icons.delete_sweep_outlined),
             onPressed: _board.parts.isEmpty ? null : _clear,
           ),
@@ -383,12 +401,10 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
               child: ListTile(
                 dense: true,
                 leading: const Icon(Icons.cable_rounded, color: _accent),
-                title: const Text(
-                  'Toca la entrada a la que quieres conectar el cable.',
-                ),
+                title: Text(l.wireHint),
                 trailing: TextButton(
                   onPressed: () => setState(() => _pending = null),
-                  child: const Text('Cancelar'),
+                  child: Text(context.l.cancel),
                 ),
               ),
             ),
@@ -418,13 +434,13 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
                           ),
                         ),
                         if (_loaded && _board.parts.isEmpty)
-                          const Center(
+                          Center(
                             child: Padding(
-                              padding: EdgeInsets.all(32),
+                              padding: const EdgeInsets.all(32),
                               child: Text(
-                                'Agrega interruptores, compuertas y un LED desde la barra inferior para empezar.',
+                                l.simulatorEmpty,
                                 textAlign: TextAlign.center,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Color(0xFF6B7280),
                                   height: 1.5,
                                 ),
@@ -451,15 +467,15 @@ class _Palette extends StatelessWidget {
   final ValueChanged<GateType> onAdd;
 
   static const _items = [
-    (GateType.input, 'Interruptor', Icons.toggle_on_outlined),
-    (GateType.output, 'LED', Icons.lightbulb_outline_rounded),
-    (GateType.not, 'NOT', null),
-    (GateType.and, 'AND', null),
-    (GateType.or, 'OR', null),
-    (GateType.xor, 'XOR', null),
-    (GateType.nand, 'NAND', null),
-    (GateType.nor, 'NOR', null),
-    (GateType.xnor, 'XNOR', null),
+    (GateType.input, Icons.toggle_on_outlined),
+    (GateType.output, Icons.lightbulb_outline_rounded),
+    (GateType.not, null),
+    (GateType.and, null),
+    (GateType.or, null),
+    (GateType.xor, null),
+    (GateType.nand, null),
+    (GateType.nor, null),
+    (GateType.xnor, null),
   ];
 
   @override
@@ -479,11 +495,15 @@ class _Palette extends StatelessWidget {
             itemCount: _items.length,
             separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
-              final (type, label, icon) = _items[index];
+              final (type, icon) = _items[index];
+              final label = switch (type) {
+                GateType.input || GateType.output => partName(context.l, type),
+                _ => type.name.toUpperCase(),
+              };
               return ActionChip(
                 avatar: icon == null ? null : Icon(icon, size: 18),
                 label: Text(label),
-                tooltip: 'Agregar $label',
+                tooltip: context.l.addPart(label),
                 onPressed: () => onAdd(type),
               );
             },

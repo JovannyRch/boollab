@@ -1,3 +1,4 @@
+import 'app_error.dart';
 import 'expr.dart';
 
 enum BooleanForm { sop, pos }
@@ -31,11 +32,64 @@ class TruthRow {
   final bool output;
 }
 
-class SolutionStep {
-  const SolutionStep(this.title, this.detail);
+enum StepKind {
+  /// f = expresión original.
+  original,
 
-  final String title;
-  final String detail;
+  /// Se evalúan [SolutionStep.count] combinaciones.
+  evaluate,
+
+  /// f = forma canónica.
+  canonical,
+
+  /// Simplificación del grupo [SolutionStep.index] (desde 1).
+  group,
+
+  /// f = resultado mínimo.
+  minimal,
+}
+
+/// Ley o comentario que acompaña una línea del desarrollo de un grupo.
+enum StepNote {
+  none,
+  distributive,
+  complement,
+  identity,
+
+  /// Las variables de [StepLine.variables] cambian y se eliminan.
+  eliminated,
+
+  /// El término no admite otra combinación.
+  unique,
+}
+
+class StepLine {
+  const StepLine(this.math, [this.note = StepNote.none, this.variables = '']);
+
+  final String math;
+  final StepNote note;
+  final String variables;
+}
+
+/// Paso del método tabular. Solo contiene datos; la interfaz lo redacta en
+/// el idioma elegido.
+class SolutionStep {
+  const SolutionStep(
+    this.kind, {
+    this.expression = '',
+    this.count = 0,
+    this.index = 0,
+    this.lines = const [],
+  });
+
+  final StepKind kind;
+  final String expression;
+  final int count;
+  final int index;
+
+  /// Desarrollo algebraico de un grupo SOP. Vacío en POS: el grupo solo
+  /// conserva [expression].
+  final List<StepLine> lines;
 }
 
 class BooleanGroup {
@@ -48,12 +102,12 @@ class BooleanGroup {
 class BooleanSolver {
   static BooleanSolution solve(String source) {
     final input = source.replaceAll(RegExp(r'\s+'), '').toUpperCase();
-    if (input.isEmpty) throw const FormatException('Escribe una expresión.');
+    if (input.isEmpty) throw const AppError(AppErrorCode.emptyExpression);
 
     final expression = parseExpr(input);
     final variables = expression.vars.toList()..sort();
     if (variables.length > 5) {
-      throw const FormatException('Esta versión admite hasta 5 variables.');
+      throw const AppError(AppErrorCode.tooManyVariables, limit: 5);
     }
 
     final rows = <TruthRow>[];
@@ -109,7 +163,7 @@ class BooleanSolver {
               variable.length != 1 || !RegExp(r'[A-Z]').hasMatch(variable),
         ) ||
         normalizedVariables.toSet().length != normalizedVariables.length) {
-      throw const FormatException('Usa entre 2 y 5 variables distintas.');
+      throw const AppError(AppErrorCode.mapVariables);
     }
 
     final combinations = 1 << normalizedVariables.length;
@@ -122,9 +176,7 @@ class BooleanSolver {
           ...ignored,
         ].any((value) => value < 0 || value >= combinations) ||
         targets.any(ignored.contains)) {
-      throw const FormatException(
-        'Los minterms deben ser válidos y no repetirse.',
-      );
+      throw const AppError(AppErrorCode.invalidTerms);
     }
 
     final rows = [
@@ -190,24 +242,20 @@ class BooleanSolver {
               )
               .join(form == BooleanForm.sop ? ' + ' : ' · ');
     final steps = <SolutionStep>[
-      SolutionStep('Expresión original', 'f = $input'),
-      SolutionStep(
-        'Evaluar combinaciones',
-        'La tabla prueba $combinations combinaciones y conserva las filas cuya salida es ${form == BooleanForm.sop ? 1 : 0}.',
-      ),
-      SolutionStep('Construir la forma canónica', 'f = $canonical'),
+      SolutionStep(StepKind.original, expression: input),
+      SolutionStep(StepKind.evaluate, count: combinations),
+      SolutionStep(StepKind.canonical, expression: canonical),
       for (var i = 0; i < minimized.implicants.length; i++)
         if (variables.isNotEmpty)
           SolutionStep(
-            'Simplificar el grupo ${i + 1}',
-            form == BooleanForm.sop
+            StepKind.group,
+            index: i + 1,
+            expression: _format(minimized.implicants[i], variables, form),
+            lines: form == BooleanForm.sop
                 ? _explainGroup(minimized.implicants[i], terms, variables)
-                : 'El grupo elimina las variables que cambian y conserva ${_format(minimized.implicants[i], variables, form)}.',
+                : const [],
           ),
-      SolutionStep(
-        'Resultado mínimo',
-        'f = ${minimized.expression}\nNo quedan grupos redundantes.',
-      ),
+      SolutionStep(StepKind.minimal, expression: minimized.expression),
     ];
 
     return BooleanSolution(
@@ -464,7 +512,7 @@ class BooleanSolver {
     ].join('·');
   }
 
-  static String _explainGroup(
+  static List<StepLine> _explainGroup(
     String pattern,
     List<int> minterms,
     List<String> variables,
@@ -482,18 +530,26 @@ class BooleanSolver {
     if (changing.length == 1 && covered.length == 2) {
       final variable = changing.single;
       if (reduced == '1') {
-        return '${covered.join(' + ')}\n= ¬$variable + $variable\n= 1  — Complemento';
+        return [
+          StepLine(covered.join(' + ')),
+          StepLine('= ¬$variable + $variable'),
+          const StepLine('= 1', StepNote.complement),
+        ];
       }
-      return '${covered.join(' + ')}\n'
-          '= $reduced·(¬$variable + $variable)  — Distributiva\n'
-          '= $reduced·1  — Complemento\n'
-          '= $reduced  — Identidad';
+      return [
+        StepLine(covered.join(' + ')),
+        StepLine('= $reduced·(¬$variable + $variable)', StepNote.distributive),
+        StepLine('= $reduced·1', StepNote.complement),
+        StepLine('= $reduced', StepNote.identity),
+      ];
     }
     if (changing.isEmpty) {
-      return '${covered.single}\nNo admite otra combinación.';
+      return [StepLine(covered.single, StepNote.unique)];
     }
-    return '${covered.join(' + ')}\n'
-        '= $reduced  — ${changing.join(', ')} cambian y se eliminan por complemento';
+    return [
+      StepLine(covered.join(' + ')),
+      StepLine('= $reduced', StepNote.eliminated, changing.join(', ')),
+    ];
   }
 
   static bool _covers(String pattern, int minterm, int width) {

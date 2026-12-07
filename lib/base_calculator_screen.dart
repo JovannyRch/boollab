@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'localization.dart';
 import 'number_base.dart';
+import 'sharing.dart';
 
 class BaseCalculatorScreen extends StatelessWidget {
   const BaseCalculatorScreen({super.key});
@@ -12,15 +14,15 @@ class BaseCalculatorScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(
-            'Sistemas numéricos',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          title: Text(
+            context.l.numberSystems,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           surfaceTintColor: Colors.transparent,
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
-              Tab(text: 'Convertir'),
-              Tab(text: 'Operar'),
+              Tab(text: context.l.tabConvert),
+              Tab(text: context.l.tabOperate),
             ],
           ),
         ),
@@ -72,13 +74,14 @@ class _ConvertTabState extends State<_ConvertTab>
   Widget build(BuildContext context) {
     super.build(context);
     final theme = Theme.of(context);
+    final l = context.l;
     BigInt? value;
     String? error;
     if (_input.text.trim().isNotEmpty) {
       try {
         value = _base.parse(_input.text);
       } on FormatException catch (e) {
-        error = e.message;
+        error = errorText(context.l, e);
       }
     }
 
@@ -103,7 +106,7 @@ class _ConvertTabState extends State<_ConvertTab>
               : TextInputType.number,
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
           decoration: InputDecoration(
-            labelText: 'Número en ${_base.label.toLowerCase()}',
+            labelText: l.numberIn(baseName(l, _base).toLowerCase()),
             errorText: error,
           ),
           onChanged: (_) => setState(() {}),
@@ -121,12 +124,17 @@ class _ConvertTabState extends State<_ConvertTab>
               highlighted: base == _base,
             ),
           const SizedBox(height: 24),
-          Text('Procedimiento', style: theme.textTheme.titleLarge),
+          _ShareValues(
+            title: '${_base.format(value)} (${_base.short})',
+            value: value,
+          ),
+          const SizedBox(height: 16),
+          Text(l.procedure, style: theme.textTheme.titleLarge),
           const SizedBox(height: 12),
           if (_base != NumberBase.decimal &&
               _base.format(value).length <= 32) ...[
             Text(
-              '${_base.label} → decimal (potencias de ${_base.radix})',
+              l.toDecimal(baseName(l, _base), _base.radix),
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 6),
@@ -141,21 +149,23 @@ class _ConvertTabState extends State<_ConvertTab>
             for (final target in NumberBase.values)
               if (target != NumberBase.decimal && target != _base) ...[
                 Text(
-                  'Decimal → ${target.label.toLowerCase()} (divisiones entre ${target.radix})',
+                  l.fromDecimal(
+                    baseName(l, target).toLowerCase(),
+                    target.radix,
+                  ),
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: 6),
                 _DivisionTable(value: value, radix: target.radix),
                 const SizedBox(height: 16),
               ],
-          Text('Complemento a 2', style: theme.textTheme.titleLarge),
+          Text(l.twosComplement, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           SegmentedButton<int>(
             showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: 8, label: Text('8 bits')),
-              ButtonSegment(value: 16, label: Text('16 bits')),
-              ButtonSegment(value: 32, label: Text('32 bits')),
+            segments: [
+              for (final bits in [8, 16, 32])
+                ButtonSegment(value: bits, label: Text(l.bitsCount(bits))),
             ],
             selected: {_bits},
             onSelectionChanged: (s) => setState(() => _bits = s.single),
@@ -164,10 +174,14 @@ class _ConvertTabState extends State<_ConvertTab>
           switch (twosComplement(value, _bits)) {
             final bits? => _Mono(
               '${groupDigits(bits, 4)}\n'
-              '${value.isNegative ? 'Se invierten los bits de ${value.abs()} y se suma 1.' : 'Positivo: el bit de signo es 0.'}',
+              '${value.isNegative ? l.twosNegative(value.abs()) : l.twosPositive}',
             ),
             null => Text(
-              'No cabe en $_bits bits (rango ${-(BigInt.one << (_bits - 1))} a ${(BigInt.one << (_bits - 1)) - BigInt.one}).',
+              l.twosOutOfRange(
+                _bits,
+                -(BigInt.one << (_bits - 1)),
+                (BigInt.one << (_bits - 1)) - BigInt.one,
+              ),
               style: theme.textTheme.bodyMedium,
             ),
           },
@@ -205,6 +219,7 @@ class _OperateTabState extends State<_OperateTab>
   Widget build(BuildContext context) {
     super.build(context);
     final theme = Theme.of(context);
+    final l = context.l;
     OperationResult? result;
     String? error;
     try {
@@ -218,7 +233,7 @@ class _OperateTabState extends State<_OperateTab>
         result = operate(a, b, _operation);
       }
     } on FormatException catch (e) {
-      error = e.message;
+      error = errorText(context.l, e);
     }
     final shift =
         _operation == BaseOperation.shiftLeft ||
@@ -245,7 +260,7 @@ class _OperateTabState extends State<_OperateTab>
           controller: _a,
           inputFormatters: [_digitsFor(_base)],
           textCapitalization: TextCapitalization.characters,
-          decoration: const InputDecoration(labelText: 'Primer número'),
+          decoration: InputDecoration(labelText: l.firstNumber),
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
@@ -256,7 +271,7 @@ class _OperateTabState extends State<_OperateTab>
             for (final operation in BaseOperation.values)
               ChoiceChip(
                 label: Text(operation.symbol),
-                tooltip: operation.label,
+                tooltip: operationName(l, operation),
                 selected: _operation == operation,
                 onSelected: (_) => setState(() => _operation = operation),
               ),
@@ -268,14 +283,14 @@ class _OperateTabState extends State<_OperateTab>
           inputFormatters: [_digitsFor(shift ? NumberBase.decimal : _base)],
           textCapitalization: TextCapitalization.characters,
           decoration: InputDecoration(
-            labelText: shift ? 'Posiciones (decimal)' : 'Segundo número',
+            labelText: shift ? l.shiftPositions : l.secondNumber,
             errorText: error,
           ),
           onChanged: (_) => setState(() {}),
         ),
         if (result != null) ...[
           const SizedBox(height: 20),
-          Text(_operation.label, style: theme.textTheme.bodyMedium),
+          Text(operationName(l, _operation), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 8),
           for (final base in NumberBase.values)
             _ValueRow(
@@ -287,16 +302,25 @@ class _OperateTabState extends State<_OperateTab>
               raw: base.format(result.value),
               highlighted: base == _base,
             ),
+          _ShareValues(
+            title:
+                '${_a.text.toUpperCase()} ${_operation.symbol} ${_b.text.toUpperCase()}'
+                ' (${_base.short})'
+                '${result.remainder == null ? '' : '\n${l.remainderLine(_base.format(result.remainder!))}'}',
+            value: result.value,
+          ),
           if (result.remainder != null) ...[
             const SizedBox(height: 8),
             _Mono(
-              'Residuo: ${_base.format(result.remainder!)}₍${_base.radix}₎'
-              ' = ${result.remainder}₍₁₀₎',
+              l.remainderLine(
+                '${_base.format(result.remainder!)}₍${_base.radix}₎'
+                ' = ${result.remainder}₍₁₀₎',
+              ),
             ),
           ],
           if (_operation.isBitwise && !shift) ...[
             const SizedBox(height: 16),
-            Text('Bit a bit', style: theme.textTheme.titleMedium),
+            Text(l.bitwise, style: theme.textTheme.titleMedium),
             const SizedBox(height: 6),
             _BitwiseView(
               a: _base.parse(_a.text),
@@ -357,14 +381,20 @@ class _ValueRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Copiar ${base.label.toLowerCase()}',
+            tooltip: context.l.copyValue(
+              baseName(context.l, base).toLowerCase(),
+            ),
             icon: const Icon(Icons.copy_rounded, size: 18),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: raw));
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
-                  SnackBar(content: Text('${base.label} copiado')),
+                  SnackBar(
+                    content: Text(
+                      context.l.valueCopied(baseName(context.l, base)),
+                    ),
+                  ),
                 );
             },
           ),
@@ -413,8 +443,13 @@ class _DivisionTable extends StatelessWidget {
         .join();
     final lines = [
       for (final step in steps)
-        '${step.dividend} ÷ $radix = ${step.quotient}   residuo ${step.remainder.toRadixString(16).toUpperCase()}',
-      'Residuos de abajo hacia arriba: ${value.isNegative ? '-' : ''}$digits₍$radix₎',
+        context.l.divisionLine(
+          step.dividend,
+          radix,
+          step.quotient,
+          step.remainder.toRadixString(16).toUpperCase(),
+        ),
+      context.l.remaindersUp('${value.isNegative ? '-' : ''}$digits₍$radix₎'),
     ];
     return _Mono(lines.join('\n'));
   }
@@ -447,6 +482,33 @@ class _BitwiseView extends StatelessWidget {
       '$label ${bits(b)}\n'
       '      ${'─' * width}\n'
       '      ${bits(result)}',
+    );
+  }
+}
+
+/// Comparte un valor en las cuatro bases.
+class _ShareValues extends StatelessWidget {
+  const _ShareValues({required this.title, required this.value});
+
+  final String title;
+  final BigInt value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerRight,
+      child: TextButton.icon(
+        icon: const Icon(Icons.share_rounded, size: 18),
+        label: Text(context.l.share),
+        onPressed: () => Sharing.show(
+          context,
+          text: () => [
+            title,
+            for (final base in NumberBase.values)
+              '${base.short}: ${base.format(value)}',
+          ].join('\n'),
+        ),
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'history.dart';
+import 'localization.dart';
 
 /// Lista del historial. Al tocar una entrada devuelve su expresión.
 class HistoryScreen extends StatelessWidget {
@@ -14,9 +15,9 @@ class HistoryScreen extends StatelessWidget {
         final entries = History.instance.entries;
         return Scaffold(
           appBar: AppBar(
-            title: const Text(
-              'Historial',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            title: Text(
+              context.l.history,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             surfaceTintColor: Colors.transparent,
             actions: [
@@ -26,36 +27,37 @@ class HistoryScreen extends StatelessWidget {
                     final confirmed = await showDialog<bool>(
                       context: context,
                       builder: (context) => AlertDialog(
-                        title: const Text('¿Borrar todo el historial?'),
-                        content: const Text(
-                          'Esta acción no se puede deshacer.',
-                        ),
+                        title: Text(context.l.historyClearTitle),
+                        content: Text(context.l.cannotUndo),
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(context, false),
-                            child: const Text('Cancelar'),
+                            child: Text(context.l.cancel),
                           ),
                           FilledButton(
                             onPressed: () => Navigator.pop(context, true),
-                            child: const Text('Borrar'),
+                            child: Text(context.l.delete),
                           ),
                         ],
                       ),
                     );
                     if (confirmed ?? false) History.instance.clear();
                   },
-                  child: const Text('Borrar todo'),
+                  child: Text(context.l.clearAll),
                 ),
             ],
           ),
           body: entries.isEmpty
-              ? const Center(
+              ? Center(
                   child: Padding(
-                    padding: EdgeInsets.all(32),
+                    padding: const EdgeInsets.all(32),
                     child: Text(
-                      'Aquí aparecerán las expresiones que resuelvas. Se guardan automáticamente en tu teléfono.',
+                      context.l.historyEmpty,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFF6B7280), height: 1.5),
+                      style: const TextStyle(
+                        color: Color(0xFF6B7280),
+                        height: 1.5,
+                      ),
                     ),
                   ),
                 )

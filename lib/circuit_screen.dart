@@ -4,6 +4,8 @@ import 'boolean_solver.dart';
 import 'circuit.dart';
 import 'circuit_view.dart';
 import 'expr.dart';
+import 'localization.dart';
+import 'sharing.dart';
 import 'simulator_screen.dart';
 
 /// Genera el circuito de una expresión y lo simula con interruptores.
@@ -71,6 +73,12 @@ class _CircuitScreenState extends State<CircuitScreen> {
     _layout = CircuitLayout(circuit);
   }
 
+  String _kindName(AppLocalizations l) => switch (_kind) {
+    CircuitKind.common => l.circuitCommon,
+    CircuitKind.nandOnly => l.circuitNandOnly,
+    CircuitKind.norOnly => l.circuitNorOnly,
+  };
+
   void _toggle(String name) =>
       setState(() => _inputs[name] = !(_inputs[name] ?? false));
 
@@ -80,14 +88,60 @@ class _CircuitScreenState extends State<CircuitScreen> {
     final circuit = _layout.circuit;
     final values = circuit.simulate(_inputs);
     final output = values[circuit.output.id];
+    final l = context.l;
+    final description = switch (_kind) {
+      CircuitKind.common =>
+        _simplified
+            ? l.circuitCommonSimplifiedDesc
+            : l.circuitCommonOriginalDesc,
+      CircuitKind.nandOnly => l.circuitNandDesc,
+      CircuitKind.norOnly => l.circuitNorDesc,
+    };
+    final cost =
+        '${l.statGates}: ${circuit.gateCount} · ${l.statInputs}: ${circuit.gateInputs}';
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Circuito lógico',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        title: Text(
+          l.logicCircuit,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         surfaceTintColor: Colors.transparent,
+        actions: [
+          IconButton(
+            tooltip: l.share,
+            icon: const Icon(Icons.share_rounded),
+            onPressed: () => Sharing.show(
+              context,
+              text: () => [
+                '${l.logicCircuit} · ${_kindName(l)}',
+                'f = ${show(_source)}',
+                cost,
+              ].join('\n'),
+              image: () => renderCard(
+                lines: [
+                  CardLine(
+                    '${l.logicCircuit} · ${_kindName(l)}',
+                    size: 13,
+                    muted: true,
+                  ),
+                  CardLine(
+                    'f = ${show(_source)}',
+                    size: 18,
+                    bold: true,
+                    gap: 2,
+                  ),
+                  CardLine(cost, size: 13, muted: true),
+                ],
+                contentSize: _layout.size,
+                content: (canvas, size) =>
+                    CircuitPainter(_layout, values).paint(canvas, size),
+                footer: l.shareFooter,
+              ),
+              fileName: 'circuito.png',
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -96,15 +150,18 @@ class _CircuitScreenState extends State<CircuitScreen> {
           children: [
             SegmentedButton<CircuitKind>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: CircuitKind.common, label: Text('Común')),
+              segments: [
+                ButtonSegment(
+                  value: CircuitKind.common,
+                  label: Text(l.circuitCommon),
+                ),
                 ButtonSegment(
                   value: CircuitKind.nandOnly,
-                  label: Text('Solo NAND'),
+                  label: Text(l.circuitNandOnly),
                 ),
                 ButtonSegment(
                   value: CircuitKind.norOnly,
-                  label: Text('Solo NOR'),
+                  label: Text(l.circuitNorOnly),
                 ),
               ],
               selected: {_kind},
@@ -119,7 +176,7 @@ class _CircuitScreenState extends State<CircuitScreen> {
                 spacing: 8,
                 children: [
                   ChoiceChip(
-                    label: const Text('Simplificada'),
+                    label: Text(l.circuitSimplified),
                     selected: _simplified,
                     onSelected: (_) => setState(() {
                       _simplified = true;
@@ -127,7 +184,7 @@ class _CircuitScreenState extends State<CircuitScreen> {
                     }),
                   ),
                   ChoiceChip(
-                    label: const Text('Original'),
+                    label: Text(l.circuitOriginal),
                     selected: !_simplified,
                     onSelected: (_) => setState(() {
                       _simplified = false;
@@ -142,16 +199,7 @@ class _CircuitScreenState extends State<CircuitScreen> {
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 4),
-            Text(switch (_kind) {
-              CircuitKind.common =>
-                _simplified
-                    ? 'Suma de productos mínima con AND, OR y NOT.'
-                    : 'Sigue la estructura de la expresión tal como la escribiste.',
-              CircuitKind.nandOnly =>
-                'Forma NAND–NAND: la suma de productos mínima con una sola clase de compuerta.',
-              CircuitKind.norOnly =>
-                'Forma NOR–NOR: el producto de sumas mínimo con una sola clase de compuerta.',
-            }, style: theme.textTheme.bodyMedium),
+            Text(description, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 16),
             LayoutBuilder(
               builder: (context, constraints) => Container(
@@ -172,7 +220,7 @@ class _CircuitScreenState extends State<CircuitScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Pellizca para hacer zoom. Toca una entrada para cambiar su valor.',
+              l.circuitZoomHint,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: const Color(0xFF6B7280),
               ),
@@ -180,11 +228,15 @@ class _CircuitScreenState extends State<CircuitScreen> {
             const SizedBox(height: 20),
             Row(
               children: [
-                _Stat(label: 'Compuertas', value: '${circuit.gateCount}'),
+                _Stat(label: l.statGates, value: '${circuit.gateCount}'),
                 const SizedBox(width: 10),
-                _Stat(label: 'Entradas', value: '${circuit.gateInputs}'),
+                _Stat(label: l.statInputs, value: '${circuit.gateInputs}'),
                 const SizedBox(width: 10),
-                _Stat(label: 'Salida', value: output ? '1' : '0', on: output),
+                _Stat(
+                  label: l.statOutput,
+                  value: output ? '1' : '0',
+                  on: output,
+                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -198,10 +250,10 @@ class _CircuitScreenState extends State<CircuitScreen> {
                 ),
               ),
               icon: const Icon(Icons.developer_board_outlined),
-              label: const Text('Editar en el simulador'),
+              label: Text(l.editInSimulator),
             ),
             const SizedBox(height: 20),
-            Text('Entradas', style: theme.textTheme.titleMedium),
+            Text(l.inputs, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,

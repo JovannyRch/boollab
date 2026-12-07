@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'app_error.dart';
 import 'boolean_solver.dart';
 import 'base_calculator_screen.dart';
 import 'circuit_screen.dart';
@@ -7,6 +8,7 @@ import 'history.dart';
 import 'history_screen.dart';
 import 'karnaugh_screen.dart';
 import 'learn_screen.dart';
+import 'localization.dart';
 import 'simulator_screen.dart';
 import 'truth_table_screen.dart';
 import 'result_screen.dart';
@@ -14,6 +16,7 @@ import 'result_screen.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   History.instance.load();
+  LocaleController.instance.load();
   runApp(const BooleanApp());
 }
 
@@ -28,76 +31,82 @@ class BooleanApp extends StatelessWidget {
     const ink = Color(0xFF111111);
     const canvas = Color(0xFFFFFFFF);
 
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Álgebra Booleana',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: canvas,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: ink,
-          primary: ink,
-          surface: canvas,
-          // Acento azul de la marca para chips, segmentos y botones tonales.
-          secondaryContainer: const Color(0xFFE6EFFE),
-          onSecondaryContainer: const Color(0xFF1D4ED8),
-        ),
-        textTheme: const TextTheme(
-          headlineLarge: TextStyle(
-            fontSize: 36,
-            height: 1.08,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -1.2,
-            color: ink,
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: LocaleController.instance,
+      builder: (context, locale, _) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        onGenerateTitle: (context) => context.l.appTitle,
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: ThemeData(
+          useMaterial3: true,
+          scaffoldBackgroundColor: canvas,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: ink,
+            primary: ink,
+            surface: canvas,
+            // Acento azul de la marca para chips, segmentos y botones tonales.
+            secondaryContainer: const Color(0xFFE6EFFE),
+            onSecondaryContainer: const Color(0xFF1D4ED8),
           ),
-          titleLarge: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.3,
+          textTheme: const TextTheme(
+            headlineLarge: TextStyle(
+              fontSize: 36,
+              height: 1.08,
+              fontWeight: FontWeight.w600,
+              letterSpacing: -1.2,
+              color: ink,
+            ),
+            titleLarge: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w600,
+              letterSpacing: -0.3,
+            ),
+            titleMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+            bodyLarge: TextStyle(
+              fontSize: 16,
+              height: 1.5,
+              color: Color(0xFF374151),
+            ),
+            bodyMedium: TextStyle(
+              fontSize: 14,
+              height: 1.45,
+              color: Color(0xFF5F6670),
+            ),
+            labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
-          titleMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-          bodyLarge: TextStyle(
-            fontSize: 16,
-            height: 1.5,
-            color: Color(0xFF374151),
+          filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(48, 52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
           ),
-          bodyMedium: TextStyle(
-            fontSize: 14,
-            height: 1.45,
-            color: Color(0xFF5F6670),
-          ),
-          labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-        ),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(48, 52),
-            shape: RoundedRectangleBorder(
+          inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: canvas,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 16,
+            ),
+            border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: ink, width: 1.5),
             ),
           ),
         ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: canvas,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 16,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: ink, width: 1.5),
-          ),
-        ),
+        home: home,
       ),
-      home: home,
     );
   }
 }
@@ -111,40 +120,16 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _expression = TextEditingController();
-  String? _error;
+  Object? _error;
 
-  static const _tools = [
-    _Tool(
-      'Simplificar expresiones',
-      'Leyes paso a paso, SOP y POS mínimas',
-      Icons.auto_awesome_outlined,
-    ),
-    _Tool(
-      'Mapa de Karnaugh',
-      'Agrupa y minimiza de 2 a 5 variables',
-      Icons.grid_view_rounded,
-    ),
-    _Tool(
-      'Tabla de verdad',
-      'Varias salidas, equivalencias y tabla editable',
-      Icons.table_chart_outlined,
-    ),
-    _Tool(
-      'Circuitos lógicos',
-      'Común, solo NAND o solo NOR, con simulación',
-      Icons.account_tree_outlined,
-    ),
-    _Tool(
-      'Simulador de circuitos',
-      'Arma tu circuito con interruptores, compuertas y LEDs',
-      Icons.developer_board_outlined,
-    ),
-    _Tool(
-      'Sistemas numéricos',
-      'Binario, octal, decimal, hexadecimal y operaciones',
-      Icons.calculate_outlined,
-    ),
-    _Tool('Aprender', 'Compuertas, leyes y notación', Icons.school_outlined),
+  static List<_Tool> _tools(AppLocalizations l) => [
+    _Tool(l.toolSimplify, l.toolSimplifyDesc, Icons.auto_awesome_outlined),
+    _Tool(l.toolKarnaugh, l.toolKarnaughDesc, Icons.grid_view_rounded),
+    _Tool(l.toolTruthTable, l.toolTruthTableDesc, Icons.table_chart_outlined),
+    _Tool(l.toolCircuits, l.toolCircuitsDesc, Icons.account_tree_outlined),
+    _Tool(l.toolSimulator, l.toolSimulatorDesc, Icons.developer_board_outlined),
+    _Tool(l.toolNumbers, l.toolNumbersDesc, Icons.calculate_outlined),
+    _Tool(l.toolLearn, l.toolLearnDesc, Icons.school_outlined),
   ];
 
   @override
@@ -177,14 +162,12 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       final solution = BooleanSolver.solve(_expression.text);
       if (forKarnaugh && solution.variables.length < 2) {
-        throw const FormatException(
-          'El mapa de Karnaugh requiere entre 2 y 5 variables.',
-        );
+        throw const AppError(AppErrorCode.mapVariables);
       }
       setState(() => _error = null);
       return solution;
     } on FormatException catch (error) {
-      setState(() => _error = error.message);
+      setState(() => _error = error);
       return null;
     }
   }
@@ -211,19 +194,19 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Crear mapa vacío',
+                    context.l.emptyMapTitle,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Elige cuántas variables tendrá la función.',
+                    context.l.emptyMapBody,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 20),
                   for (final variables in [2, 3, 4, 5]) ...[
                     FilledButton.tonal(
                       onPressed: () => Navigator.pop(context, variables),
-                      child: Text('$variables variables'),
+                      child: Text(context.l.variablesCount(variables)),
                     ),
                     if (variables != 5) const SizedBox(height: 8),
                   ],
@@ -255,6 +238,35 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Future<void> _chooseLanguage() async {
+    final current = LocaleController.instance.value?.languageCode;
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(context.l.language),
+        children: [
+          RadioGroup<String>(
+            groupValue: current ?? '',
+            onChanged: (value) => Navigator.pop(context, value),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (code, name) in [
+                  ('', context.l.languageSystem),
+                  for (final entry in LocaleController.names.entries)
+                    (entry.key, entry.value),
+                ])
+                  RadioListTile<String>(value: code, title: Text(name)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    if (picked == null) return;
+    await LocaleController.instance.set(picked.isEmpty ? null : picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -262,15 +274,15 @@ class _HomeScreenState extends State<HomeScreen> {
         toolbarHeight: 72,
         surfaceTintColor: Colors.transparent,
         titleSpacing: 20,
-        title: const Row(
+        title: Row(
           children: [
-            _Mark(),
-            SizedBox(width: 12),
+            const _Mark(),
+            const SizedBox(width: 12),
             Flexible(
               child: Text(
-                'Álgebra Booleana',
+                context.l.appTitle,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                   letterSpacing: -0.3,
@@ -281,7 +293,12 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Historial',
+            tooltip: context.l.language,
+            onPressed: _chooseLanguage,
+            icon: const Icon(Icons.translate_rounded),
+          ),
+          IconButton(
+            tooltip: context.l.history,
             onPressed: () async {
               final picked = await Navigator.of(context).push<String>(
                 MaterialPageRoute(builder: (_) => const HistoryScreen()),
@@ -302,12 +319,12 @@ class _HomeScreenState extends State<HomeScreen> {
               sliver: SliverList.list(
                 children: [
                   Text(
-                    'Resuelve lógica sin\nsaltarte los pasos.',
+                    context.l.homeHeadline,
                     style: Theme.of(context).textTheme.headlineLarge,
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Escribe una expresión y conviértela en una explicación que sí puedas estudiar.',
+                    context.l.homeIntro,
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 28),
@@ -323,11 +340,16 @@ class _HomeScreenState extends State<HomeScreen> {
                         TextField(
                           controller: _expression,
                           textCapitalization: TextCapitalization.characters,
-                          decoration: const InputDecoration(
-                            labelText: 'Expresión booleana',
-                            hintText: 'A·B + ¬C',
-                            prefixText: 'f =  ',
-                          ).copyWith(errorText: _error),
+                          decoration:
+                              InputDecoration(
+                                labelText: context.l.expressionLabel,
+                                hintText: 'A·B + ¬C',
+                                prefixText: 'f =  ',
+                              ).copyWith(
+                                errorText: _error == null
+                                    ? null
+                                    : errorText(context.l, _error!),
+                              ),
                           textInputAction: TextInputAction.done,
                           onChanged: (_) {
                             if (_error != null) setState(() => _error = null);
@@ -340,12 +362,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           runSpacing: 4,
                           children:
                               {
-                                    '¬': 'Negación',
+                                    '¬': context.l.opNegation,
                                     '·': 'AND',
                                     '+': 'OR',
                                     '⊕': 'XOR',
-                                    '(': 'Abrir paréntesis',
-                                    ')': 'Cerrar paréntesis',
+                                    '(': context.l.opOpenParen,
+                                    ')': context.l.opCloseParen,
                                   }.entries
                                   .map(
                                     (operator) => Semantics(
@@ -384,7 +406,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         FilledButton.icon(
                           onPressed: _solve,
                           icon: const Icon(Icons.arrow_forward_rounded),
-                          label: const Text('Resolver paso a paso'),
+                          label: Text(context.l.solveStepByStep),
                         ),
                       ],
                     ),
@@ -400,7 +422,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Recientes',
+                              context.l.recent,
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                             const SizedBox(height: 6),
@@ -421,12 +443,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 40),
                   Text(
-                    'Herramientas',
+                    context.l.tools,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Todo lo que necesitas para practicar y comprobar tus ejercicios.',
+                    context.l.toolsIntro,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 16),
@@ -436,10 +458,12 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
               sliver: SliverList.separated(
-                itemCount: _tools.length,
+                itemCount: _tools(context.l).length,
                 separatorBuilder: (_, _) => const SizedBox(height: 10),
-                itemBuilder: (context, index) =>
-                    _ToolTile(tool: _tools[index], onTap: () => _onTool(index)),
+                itemBuilder: (context, index) => _ToolTile(
+                  tool: _tools(context.l)[index],
+                  onTap: () => _onTool(index),
+                ),
               ),
             ),
           ],

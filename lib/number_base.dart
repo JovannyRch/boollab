@@ -2,17 +2,18 @@
 /// para poder probarla.
 library;
 
-enum NumberBase {
-  binary(2, 'BIN', 'Binario'),
-  octal(8, 'OCT', 'Octal'),
-  decimal(10, 'DEC', 'Decimal'),
-  hex(16, 'HEX', 'Hexadecimal');
+import 'app_error.dart';
 
-  const NumberBase(this.radix, this.short, this.label);
+enum NumberBase {
+  binary(2, 'BIN'),
+  octal(8, 'OCT'),
+  decimal(10, 'DEC'),
+  hex(16, 'HEX');
+
+  const NumberBase(this.radix, this.short);
 
   final int radix;
   final String short;
-  final String label;
 
   static const _digits = '0123456789ABCDEF';
 
@@ -23,10 +24,10 @@ enum NumberBase {
     final clean = text.replaceAll(RegExp(r'[\s_]'), '').toUpperCase();
     final negative = clean.startsWith('-');
     final body = negative ? clean.substring(1) : clean;
-    if (body.isEmpty) throw const FormatException('Escribe un número.');
+    if (body.isEmpty) throw const AppError(AppErrorCode.emptyNumber);
     for (final char in body.split('')) {
       if (!digits.contains(char)) {
-        throw FormatException('“$char” no es un dígito $label.');
+        throw AppError(AppErrorCode.invalidDigit, detail: char);
       }
     }
     final value = BigInt.parse(body, radix: radix);
@@ -101,22 +102,21 @@ String? twosComplement(BigInt value, int bits) {
 }
 
 enum BaseOperation {
-  add('+', 'Suma'),
-  subtract('−', 'Resta'),
-  multiply('×', 'Multiplicación'),
-  divide('÷', 'División entera'),
-  and('AND', 'AND bit a bit'),
-  or('OR', 'OR bit a bit'),
-  xor('XOR', 'XOR bit a bit'),
-  nand('NAND', 'NAND bit a bit'),
-  nor('NOR', 'NOR bit a bit'),
-  shiftLeft('<<', 'Desplazar a la izquierda'),
-  shiftRight('>>', 'Desplazar a la derecha');
+  add('+'),
+  subtract('−'),
+  multiply('×'),
+  divide('÷'),
+  and('AND'),
+  or('OR'),
+  xor('XOR'),
+  nand('NAND'),
+  nor('NOR'),
+  shiftLeft('<<'),
+  shiftRight('>>');
 
-  const BaseOperation(this.symbol, this.label);
+  const BaseOperation(this.symbol);
 
   final String symbol;
-  final String label;
 
   bool get isBitwise => index >= BaseOperation.and.index;
 }
@@ -132,9 +132,7 @@ class OperationResult {
 /// NOR, con el ancho en bits del operando mayor.
 OperationResult operate(BigInt a, BigInt b, BaseOperation operation) {
   if (operation.isBitwise && (a.isNegative || b.isNegative)) {
-    throw const FormatException(
-      'Las operaciones bit a bit usan números no negativos.',
-    );
+    throw const AppError(AppErrorCode.bitwiseNegative);
   }
   final width = a.bitLength > b.bitLength ? a.bitLength : b.bitLength;
   final mask = (BigInt.one << (width == 0 ? 1 : width)) - BigInt.one;
@@ -144,7 +142,7 @@ OperationResult operate(BigInt a, BigInt b, BaseOperation operation) {
     BaseOperation.multiply => OperationResult(a * b),
     BaseOperation.divide =>
       b == BigInt.zero
-          ? throw const FormatException('No se puede dividir entre cero.')
+          ? throw const AppError(AppErrorCode.divisionByZero)
           : OperationResult(a ~/ b, remainder: a.remainder(b)),
     BaseOperation.and => OperationResult(a & b),
     BaseOperation.or => OperationResult(a | b),
@@ -153,7 +151,7 @@ OperationResult operate(BigInt a, BigInt b, BaseOperation operation) {
     BaseOperation.nor => OperationResult(~(a | b) & mask),
     BaseOperation.shiftLeft =>
       b > BigInt.from(256)
-          ? throw const FormatException('Desplazamiento demasiado grande.')
+          ? throw const AppError(AppErrorCode.shiftTooLarge)
           : OperationResult(a << b.toInt()),
     BaseOperation.shiftRight =>
       b > BigInt.from(256)

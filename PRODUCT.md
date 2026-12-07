@@ -24,7 +24,7 @@ Uso individual en telefono durante clases, estudio y resolucion de ejercicios.
 
 ## Capabilities and Constraints
 
-- Flutter para Android. Interfaz en español; aún no hay traducciones.
+- Flutter para Android. Interfaz en español, inglés y portugués (gen-l10n, archivos ARB en `lib/l10n`). Sigue el idioma del sistema o el que se elija en la app; el nombre del ícono también se traduce.
 - Simplificador por leyes: cada paso nombra la ley (identidad, anulación, idempotencia, complemento, doble negación, De Morgan, absorción, simplificación, adyacencia, consenso, distributiva, XOR) y muestra el fragmento que cambia. Si las leyes locales no llegan a la forma mínima, el último paso usa implicantes primos y lo dice. El resultado se verifica contra la tabla de verdad.
 - SOP y POS mínimas (Quine–McCluskey) con el método tabular explicado.
 - Mapa de Karnaugh editable SOP/POS en orden Gray de 2 a 5 variables, con celdas 0/1/X.
@@ -34,7 +34,8 @@ Uso individual en telefono durante clases, estudio y resolucion de ejercicios.
 - Sistemas numéricos: conversión entre binario, octal, decimal y hexadecimal con procedimiento (potencias y divisiones sucesivas), complemento a 2 en 8/16/32 bits y operaciones aritméticas y bit a bit.
 - Historial local automático y sección Aprender con compuertas, leyes con ejemplos resolubles y notación aceptada.
 - Notación de entrada: ¬ ! ~ ' para NOT; · * & . ∧ o yuxtaposición para AND; + | ∨ para OR; ⊕ ^ para XOR.
-- Pendiente frente al referente: compartir enlaces o imágenes, otros idiomas y operadores proposicionales → y ↔.
+- Compartir resultados como texto o como imagen PNG desde la solución, el mapa de Karnaugh, el circuito, la tabla de verdad y el simulador; los valores de la calculadora de bases se comparten como texto.
+- Pendiente frente al referente: enlaces directos para compartir (requieren un dominio propio) y operadores proposicionales → y ↔.
 - El nombre provisional es "Algebra Booleana" y el applicationId sigue siendo com.example.algebra_boleana.
 - Las herramientas aun no implementadas deben presentarse honestamente como proximas funciones.
 

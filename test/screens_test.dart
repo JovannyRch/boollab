@@ -8,10 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Widget _app(Widget home) => MaterialApp(home: home);
+import 'test_app.dart';
+
+Widget _app(Widget home) => localizedApp(home);
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    useSpanish();
+  });
 
   testWidgets('la solución muestra leyes, POS y verificación', (tester) async {
     await tester.pumpWidget(const BooleanApp());
@@ -35,7 +40,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'A + AB');
     await tester.tap(find.text('Resolver paso a paso'));
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     expect(History.instance.entries.first.expression, 'A + AB');

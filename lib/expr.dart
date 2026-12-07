@@ -1,3 +1,5 @@
+import 'app_error.dart';
+
 /// Árbol de expresiones booleanas compartido por el solucionador, el
 /// simplificador por leyes y el generador de circuitos.
 sealed class Expr {
@@ -162,7 +164,7 @@ List<bool> truthVector(Expr expression, List<String> variables) => [
 /// o yuxtaposición para AND, + | ∨ para OR y ⊕ ^ para XOR.
 Expr parseExpr(String source) {
   final input = source.replaceAll(RegExp(r'\s+'), '').toUpperCase();
-  if (input.isEmpty) throw const FormatException('Escribe una expresión.');
+  if (input.isEmpty) throw const AppError(AppErrorCode.emptyExpression);
   return _Parser(input).parse();
 }
 
@@ -178,7 +180,7 @@ class _Parser {
   Expr parse() {
     final expression = _parseOr();
     if (position != source.length) {
-      throw FormatException('Símbolo inesperado: ${source[position]}.');
+      throw AppError(AppErrorCode.unexpectedSymbol, detail: source[position]);
     }
     return expression;
   }
@@ -226,17 +228,17 @@ class _Parser {
     if (_take('(')) {
       final expression = _parseOr();
       if (!_take(')')) {
-        throw const FormatException('Falta cerrar un paréntesis.');
+        throw const AppError(AppErrorCode.missingParenthesis);
       }
       return expression;
     }
     if (position >= source.length) {
-      throw const FormatException('La expresión está incompleta.');
+      throw const AppError(AppErrorCode.incompleteExpression);
     }
     final token = source[position++];
     if (_letter.hasMatch(token)) return Var(token);
     if (token == '0' || token == '1') return Const(token == '1');
-    throw FormatException('Símbolo no válido: $token.');
+    throw AppError(AppErrorCode.invalidSymbol, detail: token);
   }
 
   bool _take(String token) {

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'test_app.dart';
+
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -22,8 +24,8 @@ void main() {
     final circuit = Circuit.common(parseExpr('¬A'), ['A']);
     final layout = CircuitLayout(circuit);
     await tester.pumpWidget(
-      MaterialApp(
-        home: SimulatorScreen(
+      localizedApp(
+        SimulatorScreen(
           circuit: circuit,
           positions: layout.gatePositions,
         ),
@@ -47,7 +49,7 @@ void main() {
   testWidgets('la paleta agrega piezas y el tablero se puede vaciar', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: SimulatorScreen()));
+    await tester.pumpWidget(localizedApp(const SimulatorScreen()));
     await tester.pumpAndSettle();
     expect(find.textContaining('Agrega interruptores'), findsOneWidget);
 
