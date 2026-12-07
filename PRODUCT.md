@@ -36,7 +36,7 @@ Uso individual en telefono durante clases, estudio y resolucion de ejercicios.
 - Notación de entrada: ¬ ! ~ ' para NOT; · * & . ∧ o yuxtaposición para AND; + | ∨ para OR; ⊕ ^ para XOR.
 - Compartir resultados como texto o como imagen PNG desde la solución, el mapa de Karnaugh, el circuito, la tabla de verdad y el simulador; los valores de la calculadora de bases se comparten como texto.
 - Pendiente frente al referente: enlaces directos para compartir (requieren un dominio propio) y operadores proposicionales → y ↔.
-- El nombre provisional es "Algebra Booleana" y el applicationId sigue siendo com.example.algebra_boleana.
+- Nombre: BoolLab (en Google Play, "BoolLab: Álgebra de Boole"); applicationId com.jovasoft.boollab. Ícono: compuerta NAND blanca sobre azul, generado con tool/make_icon.py. Política de privacidad: /politicas/boollab en my_apps_page (contempla AdMob y versión Pro).
 - Las herramientas aun no implementadas deben presentarse honestamente como proximas funciones.
 
 ## Brand Commitments
