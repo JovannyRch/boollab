@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "Álgebra Booleana",
+  "appTitle": "BoolLab",
   "homeHeadline": "Resuelve lógica sin\nsaltarte los pasos.",
   "homeIntro": "Escribe una expresión y conviértela en una explicación que sí puedas estudiar.",
   "expressionLabel": "Expresión booleana",
@@ -385,7 +385,7 @@
   "share": "Compartir",
   "shareText": "Compartir como texto",
   "shareImage": "Compartir como imagen",
-  "shareFooter": "Resuelto con Álgebra Booleana",
+  "shareFooter": "Resuelto con BoolLab",
   "shareError": "No se pudo compartir.",
   "stepsHeading": "Pasos"
 }

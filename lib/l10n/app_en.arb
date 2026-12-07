@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Boolean Algebra",
+  "appTitle": "BoolLab",
   "homeHeadline": "Solve logic without\nskipping the steps.",
   "homeIntro": "Type an expression and turn it into an explanation you can actually study.",
   "expressionLabel": "Boolean expression",
@@ -218,7 +218,7 @@
   "share": "Share",
   "shareText": "Share as text",
   "shareImage": "Share as image",
-  "shareFooter": "Solved with Boolean Algebra",
+  "shareFooter": "Solved with BoolLab",
   "shareError": "Couldn't share.",
   "stepsHeading": "Steps"
 }

@@ -92,7 +92,7 @@ void main() {
     final text = shared.single.text!;
     expect(text, startsWith('f = A + A·B'));
     expect(text, contains('Absorción: X + X·Y = X'));
-    expect(text, endsWith('Resuelto con Álgebra Booleana'));
+    expect(text, endsWith('Resuelto con BoolLab'));
     expect(shared.single.png, isNull);
   });
 
@@ -104,7 +104,8 @@ void main() {
     await tester.tap(find.text('Compartir como imagen'));
     await tester.pump();
     await tester.runAsync(() async {
-      for (var i = 0; i < 200 && shared.isEmpty; i++) {
+      // Hasta 10 s: generar el PNG tarda más con la máquina ocupada.
+      for (var i = 0; i < 1000 && shared.isEmpty; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
       }
     });

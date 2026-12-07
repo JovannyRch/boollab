@@ -1,4 +1,4 @@
-package com.example.algebra_boleana
+package com.jovasoft.boollab
 
 import io.flutter.embedding.android.FlutterActivity
 

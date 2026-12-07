@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In es, this message translates to:
-  /// **'Álgebra Booleana'**
+  /// **'BoolLab'**
   String get appTitle;
 
   /// No description provided for @homeHeadline.
@@ -1416,7 +1416,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareFooter.
   ///
   /// In es, this message translates to:
-  /// **'Resuelto con Álgebra Booleana'**
+  /// **'Resuelto con BoolLab'**
   String get shareFooter;
 
   /// No description provided for @shareError.

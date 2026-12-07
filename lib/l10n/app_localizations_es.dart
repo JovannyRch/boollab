@@ -9,7 +9,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Álgebra Booleana';
+  String get appTitle => 'BoolLab';
 
   @override
   String get homeHeadline => 'Resuelve lógica sin\nsaltarte los pasos.';
@@ -759,7 +759,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shareImage => 'Compartir como imagen';
 
   @override
-  String get shareFooter => 'Resuelto con Álgebra Booleana';
+  String get shareFooter => 'Resuelto con BoolLab';
 
   @override
   String get shareError => 'No se pudo compartir.';
