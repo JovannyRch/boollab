@@ -767,75 +767,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stepsHeading => 'Passos';
 
   @override
-  String get pro => 'BoolLab Pro';
-
-  @override
-  String get proTitle => 'Estude sem anúncios';
-
-  @override
-  String get proSubtitle =>
-      'Um único pagamento e o BoolLab fica sem anúncios para sempre.';
-
-  @override
-  String get proBenefitNoAds => 'Sem banners nem anúncios em tela cheia';
-
-  @override
-  String get proBenefitOnce => 'Pagamento único, sem assinatura';
-
-  @override
-  String get proBenefitRestore =>
-      'Restaurado ao reinstalar com a mesma conta do Google';
-
-  @override
-  String get proBenefitSupport =>
-      'Você apoia o desenvolvimento de novas ferramentas';
-
-  @override
-  String proBuy(String price) {
-    return 'Comprar por $price';
-  }
-
-  @override
-  String get proBuyNoPrice => 'Comprar BoolLab Pro';
-
-  @override
-  String get proRestore => 'Restaurar compra';
-
-  @override
-  String get proActive => 'Você já tem o BoolLab Pro';
-
-  @override
-  String get proActiveBody =>
-      'Obrigado pelo seu apoio. Você não verá anúncios no app.';
-
-  @override
-  String get proStoreUnavailable =>
-      'O Google Play não está disponível no momento. Verifique sua conexão.';
-
-  @override
-  String get proPending => 'Processando a compra…';
-
-  @override
-  String get proPurchased => 'Obrigado! Agora você tem o BoolLab Pro.';
-
-  @override
-  String get proRestored => 'Compra restaurada.';
-
-  @override
-  String get proError => 'Não foi possível concluir a compra. Tente novamente.';
-
-  @override
-  String get proNotFound =>
-      'Não encontramos uma compra do BoolLab Pro nesta conta.';
-
-  @override
   String get moreOptions => 'Mais opções';
 
   @override
   String get privacyPolicy => 'Política de privacidade';
-
-  @override
-  String get adPrivacy => 'Privacidade de anúncios';
 
   @override
   String get linkError => 'Não foi possível abrir o link.';

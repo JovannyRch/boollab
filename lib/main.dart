@@ -1,20 +1,16 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'ads.dart';
 import 'app_error.dart';
 import 'boolean_solver.dart';
 import 'base_calculator_screen.dart';
 import 'circuit_screen.dart';
+import 'engagement.dart';
 import 'history.dart';
 import 'history_screen.dart';
 import 'karnaugh_screen.dart';
 import 'learn_screen.dart';
 import 'localization.dart';
-import 'pro.dart';
-import 'pro_screen.dart';
 import 'simulator_screen.dart';
 import 'truth_table_screen.dart';
 import 'result_screen.dart';
@@ -24,16 +20,12 @@ final privacyPolicyUrl = Uri.parse(
   'https://jovasoft.vercel.app/politicas/boollab',
 );
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   History.instance.load();
   LocaleController.instance.load();
-  // Solo lo local se espera: así un usuario Pro nunca ve un anuncio.
-  await Pro.instance.loadCached();
+  Engagement.instance.load();
   runApp(const BooleanApp());
-  // Consentimiento, AdMob y Google Play pueden tardar o fallar sin red.
-  unawaited(Ads.start());
-  unawaited(Pro.instance.connect());
 }
 
 class BooleanApp extends StatelessWidget {
@@ -195,12 +187,12 @@ class _HomeScreenState extends State<HomeScreen> {
     _openResult(ResultScreen(solution: solution));
   }
 
-  /// Abre un resultado y, al volver, deja que corresponda un intersticial.
+  /// Abre un resultado; al volver puede pedirse la calificación.
   Future<void> _openResult(Widget screen) async {
     await Navigator.of(
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => screen));
-    Ads.resultClosed();
+    await Engagement.instance.resultSeen();
   }
 
   Future<void> _openLink(Uri url) async {
@@ -331,46 +323,23 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             icon: const Icon(Icons.history_rounded),
           ),
-          ValueListenableBuilder<bool>(
-            valueListenable: Ads.privacyOptionsRequired,
-            builder: (context, adPrivacy, _) => PopupMenuButton<String>(
-              tooltip: context.l.moreOptions,
-              icon: const Icon(Icons.more_vert_rounded),
-              onSelected: (value) => switch (value) {
-                'pro' => _open(const ProScreen()),
-                'privacy' => _openLink(privacyPolicyUrl),
-                _ => Ads.showPrivacyOptions(),
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: 'pro',
-                  child: ListTile(
-                    leading: const Icon(Icons.workspace_premium_outlined),
-                    title: Text(context.l.pro),
-                  ),
+          PopupMenuButton<Uri>(
+            tooltip: context.l.moreOptions,
+            icon: const Icon(Icons.more_vert_rounded),
+            onSelected: _openLink,
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: privacyPolicyUrl,
+                child: ListTile(
+                  leading: const Icon(Icons.policy_outlined),
+                  title: Text(context.l.privacyPolicy),
                 ),
-                PopupMenuItem(
-                  value: 'privacy',
-                  child: ListTile(
-                    leading: const Icon(Icons.policy_outlined),
-                    title: Text(context.l.privacyPolicy),
-                  ),
-                ),
-                if (adPrivacy)
-                  PopupMenuItem(
-                    value: 'adPrivacy',
-                    child: ListTile(
-                      leading: const Icon(Icons.privacy_tip_outlined),
-                      title: Text(context.l.adPrivacy),
-                    ),
-                  ),
-              ],
-            ),
+              ),
+            ],
           ),
           const SizedBox(width: 4),
         ],
       ),
-      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
         top: false,
         child: CustomScrollView(

@@ -5,7 +5,6 @@ import 'boolean_solver.dart';
 import 'circuit_screen.dart';
 import 'expr.dart';
 import 'karnaugh_screen.dart';
-import 'ads.dart';
 import 'localization.dart';
 import 'result_screen.dart';
 import 'sharing.dart';
@@ -24,7 +23,6 @@ class TruthTableScreen extends StatelessWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        bottomNavigationBar: const AdBanner(),
         appBar: AppBar(
           title: Text(
             context.l.truthTable,

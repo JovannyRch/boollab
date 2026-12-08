@@ -4,7 +4,6 @@ import 'boolean_solver.dart';
 import 'circuit.dart';
 import 'circuit_view.dart';
 import 'expr.dart';
-import 'ads.dart';
 import 'localization.dart';
 import 'result_screen.dart';
 
@@ -74,7 +73,6 @@ class LearnScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final l = context.l;
     return Scaffold(
-      bottomNavigationBar: const AdBanner(),
       appBar: AppBar(
         title: Text(
           l.learn,

@@ -4,7 +4,6 @@ import 'boolean_solver.dart';
 import 'circuit.dart';
 import 'circuit_view.dart';
 import 'expr.dart';
-import 'ads.dart';
 import 'localization.dart';
 import 'sharing.dart';
 import 'simulator_screen.dart';
@@ -102,7 +101,6 @@ class _CircuitScreenState extends State<CircuitScreen> {
         '${l.statGates}: ${circuit.gateCount} · ${l.statInputs}: ${circuit.gateInputs}';
 
     return Scaffold(
-      bottomNavigationBar: const AdBanner(),
       appBar: AppBar(
         title: Text(
           l.logicCircuit,

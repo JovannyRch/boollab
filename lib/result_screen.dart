@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'boolean_solver.dart';
 import 'circuit_screen.dart';
 import 'laws.dart';
-import 'ads.dart';
 import 'localization.dart';
 import 'sharing.dart';
 
@@ -88,7 +87,6 @@ class ResultScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      bottomNavigationBar: const AdBanner(),
       appBar: AppBar(
         title: Text(
           l.solution,

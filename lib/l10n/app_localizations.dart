@@ -1431,114 +1431,6 @@ abstract class AppLocalizations {
   /// **'Pasos'**
   String get stepsHeading;
 
-  /// No description provided for @pro.
-  ///
-  /// In es, this message translates to:
-  /// **'BoolLab Pro'**
-  String get pro;
-
-  /// No description provided for @proTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Estudia sin anuncios'**
-  String get proTitle;
-
-  /// No description provided for @proSubtitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Un solo pago y BoolLab queda sin anuncios para siempre.'**
-  String get proSubtitle;
-
-  /// No description provided for @proBenefitNoAds.
-  ///
-  /// In es, this message translates to:
-  /// **'Sin banners ni anuncios a pantalla completa'**
-  String get proBenefitNoAds;
-
-  /// No description provided for @proBenefitOnce.
-  ///
-  /// In es, this message translates to:
-  /// **'Pago único, sin suscripción'**
-  String get proBenefitOnce;
-
-  /// No description provided for @proBenefitRestore.
-  ///
-  /// In es, this message translates to:
-  /// **'Se restaura al reinstalar con la misma cuenta de Google'**
-  String get proBenefitRestore;
-
-  /// No description provided for @proBenefitSupport.
-  ///
-  /// In es, this message translates to:
-  /// **'Apoyas el desarrollo de nuevas herramientas'**
-  String get proBenefitSupport;
-
-  /// No description provided for @proBuy.
-  ///
-  /// In es, this message translates to:
-  /// **'Comprar por {price}'**
-  String proBuy(String price);
-
-  /// No description provided for @proBuyNoPrice.
-  ///
-  /// In es, this message translates to:
-  /// **'Comprar BoolLab Pro'**
-  String get proBuyNoPrice;
-
-  /// No description provided for @proRestore.
-  ///
-  /// In es, this message translates to:
-  /// **'Restaurar compra'**
-  String get proRestore;
-
-  /// No description provided for @proActive.
-  ///
-  /// In es, this message translates to:
-  /// **'Ya tienes BoolLab Pro'**
-  String get proActive;
-
-  /// No description provided for @proActiveBody.
-  ///
-  /// In es, this message translates to:
-  /// **'Gracias por tu apoyo. No verás anuncios en la app.'**
-  String get proActiveBody;
-
-  /// No description provided for @proStoreUnavailable.
-  ///
-  /// In es, this message translates to:
-  /// **'Google Play no está disponible en este momento. Revisa tu conexión.'**
-  String get proStoreUnavailable;
-
-  /// No description provided for @proPending.
-  ///
-  /// In es, this message translates to:
-  /// **'Procesando la compra…'**
-  String get proPending;
-
-  /// No description provided for @proPurchased.
-  ///
-  /// In es, this message translates to:
-  /// **'¡Gracias! Ya tienes BoolLab Pro.'**
-  String get proPurchased;
-
-  /// No description provided for @proRestored.
-  ///
-  /// In es, this message translates to:
-  /// **'Compra restaurada.'**
-  String get proRestored;
-
-  /// No description provided for @proError.
-  ///
-  /// In es, this message translates to:
-  /// **'No se pudo completar la compra. Intenta de nuevo.'**
-  String get proError;
-
-  /// No description provided for @proNotFound.
-  ///
-  /// In es, this message translates to:
-  /// **'No encontramos una compra de BoolLab Pro en esta cuenta.'**
-  String get proNotFound;
-
   /// No description provided for @moreOptions.
   ///
   /// In es, this message translates to:
@@ -1550,12 +1442,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Política de privacidad'**
   String get privacyPolicy;
-
-  /// No description provided for @adPrivacy.
-  ///
-  /// In es, this message translates to:
-  /// **'Privacidad de anuncios'**
-  String get adPrivacy;
 
   /// No description provided for @linkError.
   ///

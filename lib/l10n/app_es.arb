@@ -388,33 +388,7 @@
   "shareFooter": "Resuelto con BoolLab",
   "shareError": "No se pudo compartir.",
   "stepsHeading": "Pasos",
-  "pro": "BoolLab Pro",
-  "proTitle": "Estudia sin anuncios",
-  "proSubtitle": "Un solo pago y BoolLab queda sin anuncios para siempre.",
-  "proBenefitNoAds": "Sin banners ni anuncios a pantalla completa",
-  "proBenefitOnce": "Pago único, sin suscripción",
-  "proBenefitRestore": "Se restaura al reinstalar con la misma cuenta de Google",
-  "proBenefitSupport": "Apoyas el desarrollo de nuevas herramientas",
-  "proBuy": "Comprar por {price}",
-  "@proBuy": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "proBuyNoPrice": "Comprar BoolLab Pro",
-  "proRestore": "Restaurar compra",
-  "proActive": "Ya tienes BoolLab Pro",
-  "proActiveBody": "Gracias por tu apoyo. No verás anuncios en la app.",
-  "proStoreUnavailable": "Google Play no está disponible en este momento. Revisa tu conexión.",
-  "proPending": "Procesando la compra…",
-  "proPurchased": "¡Gracias! Ya tienes BoolLab Pro.",
-  "proRestored": "Compra restaurada.",
-  "proError": "No se pudo completar la compra. Intenta de nuevo.",
-  "proNotFound": "No encontramos una compra de BoolLab Pro en esta cuenta.",
   "moreOptions": "Más opciones",
   "privacyPolicy": "Política de privacidad",
-  "adPrivacy": "Privacidad de anuncios",
   "linkError": "No se pudo abrir el enlace."
 }

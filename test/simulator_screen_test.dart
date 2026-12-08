@@ -25,7 +25,10 @@ void main() {
     final layout = CircuitLayout(circuit);
     await tester.pumpWidget(
       localizedApp(
-        SimulatorScreen(circuit: circuit, positions: layout.gatePositions),
+        SimulatorScreen(
+          circuit: circuit,
+          positions: layout.gatePositions,
+        ),
       ),
     );
     await tester.pumpAndSettle();
