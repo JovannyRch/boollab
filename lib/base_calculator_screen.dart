@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ads.dart';
 import 'localization.dart';
 import 'number_base.dart';
 import 'sharing.dart';
@@ -13,6 +14,7 @@ class BaseCalculatorScreen extends StatelessWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
+        bottomNavigationBar: const AdBanner(),
         appBar: AppBar(
           title: Text(
             context.l.numberSystems,

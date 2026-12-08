@@ -1,5 +1,9 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'ads.dart';
 import 'app_error.dart';
 import 'boolean_solver.dart';
 import 'base_calculator_screen.dart';
@@ -9,15 +13,27 @@ import 'history_screen.dart';
 import 'karnaugh_screen.dart';
 import 'learn_screen.dart';
 import 'localization.dart';
+import 'pro.dart';
+import 'pro_screen.dart';
 import 'simulator_screen.dart';
 import 'truth_table_screen.dart';
 import 'result_screen.dart';
 
-void main() {
+/// Política de privacidad publicada en el sitio de JovaSoft.
+final privacyPolicyUrl = Uri.parse(
+  'https://jovasoft.vercel.app/politicas/boollab',
+);
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   History.instance.load();
   LocaleController.instance.load();
+  // Solo lo local se espera: así un usuario Pro nunca ve un anuncio.
+  await Pro.instance.loadCached();
   runApp(const BooleanApp());
+  // Consentimiento, AdMob y Google Play pueden tardar o fallar sin red.
+  unawaited(Ads.start());
+  unawaited(Pro.instance.connect());
 }
 
 class BooleanApp extends StatelessWidget {
@@ -176,9 +192,25 @@ class _HomeScreenState extends State<HomeScreen> {
     final solution = _readSolution();
     if (solution == null) return;
     History.instance.add(_expression.text.trim(), solution.simplified);
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => ResultScreen(solution: solution)),
-    );
+    _openResult(ResultScreen(solution: solution));
+  }
+
+  /// Abre un resultado y, al volver, deja que corresponda un intersticial.
+  Future<void> _openResult(Widget screen) async {
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => screen));
+    Ads.resultClosed();
+  }
+
+  Future<void> _openLink(Uri url) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final error = context.l.linkError;
+    final opened = await launchUrl(
+      url,
+      mode: LaunchMode.externalApplication,
+    ).catchError((Object _) => false);
+    if (!opened) messenger.showSnackBar(SnackBar(content: Text(error)));
   }
 
   Future<void> _openKarnaugh() async {
@@ -221,21 +253,13 @@ class _HomeScreenState extends State<HomeScreen> {
         variables: 'ABCDE'.substring(0, count).split(''),
         minterms: const [],
       );
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => KarnaughScreen(solution: solution),
-        ),
-      );
+      await _openResult(KarnaughScreen(solution: solution));
       return;
     }
 
     final solution = _readSolution(forKarnaugh: true);
     if (solution == null) return;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => KarnaughScreen(solution: solution),
-      ),
-    );
+    await _openResult(KarnaughScreen(solution: solution));
   }
 
   Future<void> _chooseLanguage() async {
@@ -307,9 +331,46 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             icon: const Icon(Icons.history_rounded),
           ),
-          const SizedBox(width: 8),
+          ValueListenableBuilder<bool>(
+            valueListenable: Ads.privacyOptionsRequired,
+            builder: (context, adPrivacy, _) => PopupMenuButton<String>(
+              tooltip: context.l.moreOptions,
+              icon: const Icon(Icons.more_vert_rounded),
+              onSelected: (value) => switch (value) {
+                'pro' => _open(const ProScreen()),
+                'privacy' => _openLink(privacyPolicyUrl),
+                _ => Ads.showPrivacyOptions(),
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'pro',
+                  child: ListTile(
+                    leading: const Icon(Icons.workspace_premium_outlined),
+                    title: Text(context.l.pro),
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'privacy',
+                  child: ListTile(
+                    leading: const Icon(Icons.policy_outlined),
+                    title: Text(context.l.privacyPolicy),
+                  ),
+                ),
+                if (adPrivacy)
+                  PopupMenuItem(
+                    value: 'adPrivacy',
+                    child: ListTile(
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: Text(context.l.adPrivacy),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4),
         ],
       ),
+      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
         top: false,
         child: CustomScrollView(

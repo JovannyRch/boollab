@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'boolean_solver.dart';
 import 'circuit_screen.dart';
+import 'ads.dart';
 import 'localization.dart';
 import 'sharing.dart';
 
@@ -174,6 +175,7 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
 
     final l = context.l;
     return Scaffold(
+      bottomNavigationBar: const AdBanner(),
       appBar: AppBar(
         title: Text(
           l.karnaughMap,

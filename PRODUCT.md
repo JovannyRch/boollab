@@ -35,6 +35,7 @@ Uso individual en telefono durante clases, estudio y resolucion de ejercicios.
 - Historial local automático y sección Aprender con compuertas, leyes con ejemplos resolubles y notación aceptada.
 - Notación de entrada: ¬ ! ~ ' para NOT; · * & . ∧ o yuxtaposición para AND; + | ∨ para OR; ⊕ ^ para XOR.
 - Compartir resultados como texto o como imagen PNG desde la solución, el mapa de Karnaugh, el circuito, la tabla de verdad y el simulador; los valores de la calculadora de bases se comparten como texto.
+- Monetización: anuncios de AdMob (banner adaptativo al pie de la pantalla de inicio, la solución, Karnaugh, circuito, tabla de verdad, sistemas numéricos y Aprender; intersticial solo al volver de un resultado, desde el tercero y con 3 minutos de separación). Formulario de consentimiento de Google (UMP) donde la ley lo exige. BoolLab Pro: pago único `pro_lifetime` en Google Play que quita los anuncios. El simulador nunca muestra anuncios.
 - Pendiente frente al referente: enlaces directos para compartir (requieren un dominio propio) y operadores proposicionales → y ↔.
 - Nombre: BoolLab (en Google Play, "BoolLab: Álgebra de Boole"); applicationId com.jovasoft.boollab. Ícono: compuerta NAND blanca sobre azul, generado con tool/make_icon.py. Política de privacidad: /politicas/boollab en my_apps_page (contempla AdMob y versión Pro).
 - Las herramientas aun no implementadas deben presentarse honestamente como proximas funciones.
