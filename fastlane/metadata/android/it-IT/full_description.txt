@@ -1,0 +1,43 @@
+BoolLab risolve i tuoi esercizi di algebra di Boole e ti mostra come si arriva al risultato, così puoi studiarlo e non solo copiarlo.
+
+SEMPLIFICAZIONE PASSO PASSO
+• Ogni passaggio indica la legge applicata: identità, complemento, assorbimento, De Morgan, consenso, distributiva e altre, ed evidenzia la parte che cambia.
+• Forme minime come somma di prodotti (SOP) e prodotto di somme (POS), con il metodo di Quine–McCluskey spiegato.
+• Il risultato viene verificato con la tabella di verità su tutte le combinazioni.
+
+MAPPE DI KARNAUGH
+• Da 2 a 5 variabili, nell'ordine del codice Gray.
+• Imposta le celle a 0, 1 o X (indifferenza) e vedi subito i raggruppamenti e l'espressione minima.
+• Passa da SOP a POS.
+
+TABELLE DI VERITÀ
+• Fino a 6 variabili e fino a 4 espressioni insieme.
+• Verifica se due espressioni sono equivalenti.
+• Tabella modificabile: imposta le uscite e ottieni Σm, ΠM e le forme minime.
+
+CIRCUITI LOGICI
+• Trasforma la tua espressione in un circuito con porte logiche standard, solo NAND o solo NOR.
+• Mostra quante porte e quanti ingressi utilizza.
+• Simulalo con gli interruttori e guarda come cambia l'uscita.
+
+SIMULATORE LIBERO
+Costruisci i tuoi circuiti con interruttori, LED e porte NOT, AND, OR, XOR, NAND, NOR e XNOR. Il salvataggio è automatico.
+
+SISTEMI DI NUMERAZIONE
+• Converti tra binario, ottale, decimale ed esadecimale con il procedimento completo.
+• Complemento a 2 a 8, 16 e 32 bit.
+• Addizione, sottrazione, moltiplicazione, divisione e operazioni bit a bit.
+
+IMPARA
+Porte logiche, leggi con esempi da risolvere e la notazione accettata dall'app.
+
+SCRIVI COME SUL QUADERNO
+NOT: ¬ ! ~ '   AND: · * & o lettere affiancate (AB)   OR: +   XOR: ⊕ ^
+
+CONDIVIDI I TUOI RISULTATI
+Invia la soluzione, la mappa, la tabella o il circuito come testo o come immagine.
+
+SENZA PUBBLICITÀ E OFFLINE
+Tutto viene calcolato sul tuo telefono. Non servono account né connessione Internet, e la cronologia resta sul tuo dispositivo.
+
+Disponibile in 16 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, russo, cinese, giapponese, coreano, hindi, ebraico, ceco, slovacco, danese e finlandese.

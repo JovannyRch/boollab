@@ -1,0 +1,1 @@
+Semplifica espressioni booleane passo passo, con mappe di Karnaugh e circuiti.

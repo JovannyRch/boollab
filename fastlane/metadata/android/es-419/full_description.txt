@@ -1,0 +1,43 @@
+BoolLab resuelve tus ejercicios de álgebra de Boole y te muestra cómo se llega al resultado, para que puedas estudiarlo y no solo copiarlo.
+
+SIMPLIFICACIÓN PASO A PASO
+• Cada paso nombra la ley que se aplica: identidad, complemento, absorción, De Morgan, consenso, distributiva y más, y resalta la parte que cambia.
+• Formas mínimas en suma de productos (SOP) y producto de sumas (POS), con el método de Quine–McCluskey explicado.
+• El resultado se comprueba contra la tabla de verdad en todas las combinaciones.
+
+MAPAS DE KARNAUGH
+• De 2 a 5 variables, en orden Gray.
+• Edita las celdas con 0, 1 o X (no importa) y mira los grupos y la expresión mínima al instante.
+• Cambia entre SOP y POS.
+
+TABLAS DE VERDAD
+• Hasta 6 variables y hasta 4 expresiones a la vez.
+• Comprueba si dos expresiones son equivalentes.
+• Tabla editable: marca las salidas y obtén Σm, ΠM y las formas mínimas.
+
+CIRCUITOS LÓGICOS
+• Convierte tu expresión en un circuito con compuertas comunes, solo NAND o solo NOR.
+• Muestra cuántas compuertas y entradas usa.
+• Simúlalo con interruptores y mira cómo cambia la salida.
+
+SIMULADOR LIBRE
+Arma tus propios circuitos con interruptores, LED y compuertas NOT, AND, OR, XOR, NAND, NOR y XNOR. Se guarda solo.
+
+SISTEMAS NUMÉRICOS
+• Convierte entre binario, octal, decimal y hexadecimal con el procedimiento completo.
+• Complemento a 2 en 8, 16 y 32 bits.
+• Suma, resta, multiplicación, división y operaciones bit a bit.
+
+APRENDE
+Compuertas, leyes con ejemplos que puedes resolver y la notación que acepta la app.
+
+ESCRIBE COMO EN TU CUADERNO
+NOT: ¬ ! ~ '   AND: · * & o juntando letras (AB)   OR: +   XOR: ⊕ ^
+
+COMPARTE TUS RESULTADOS
+Envía la solución, el mapa, la tabla o el circuito como texto o como imagen.
+
+SIN ANUNCIOS Y SIN CONEXIÓN
+Todo se calcula en tu teléfono. No necesitas cuenta ni internet, y tu historial se queda en tu dispositivo.
+
+Disponible en 16 idiomas: español, inglés, portugués, francés, alemán, italiano, ruso, chino, japonés, coreano, hindi, hebreo, checo, eslovaco, danés y finlandés.

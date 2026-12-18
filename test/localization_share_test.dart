@@ -80,6 +80,14 @@ void main() {
     }
   });
 
+  test('el selector ofrece cada idioma traducido, con su nombre', () {
+    expect(
+      LocaleController.names.keys.toSet(),
+      AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet(),
+    );
+    expect(LocaleController.names, hasLength(16));
+  });
+
   testWidgets('comparte la solución como texto', (tester) async {
     await tester.pumpWidget(const BooleanApp());
     await solve(tester, 'Resolver paso a paso');

@@ -1,0 +1,43 @@
+BoolLab solves your Boolean algebra exercises and shows how to reach the answer, so you can study it instead of just copying it.
+
+STEP-BY-STEP SIMPLIFICATION
+• Every step names the law it applies: identity, complement, absorption, De Morgan, consensus, distributive and more, and highlights the part that changes.
+• Minimal sum of products (SOP) and product of sums (POS), with the Quine–McCluskey method explained.
+• The result is checked against the truth table for every combination.
+
+KARNAUGH MAPS
+• From 2 to 5 variables, in Gray code order.
+• Set cells to 0, 1 or X (don't care) and see the groups and the minimal expression instantly.
+• Switch between SOP and POS.
+
+TRUTH TABLES
+• Up to 6 variables and up to 4 expressions at once.
+• Check whether two expressions are equivalent.
+• Editable table: set the outputs and get Σm, ΠM and the minimal forms.
+
+LOGIC CIRCUITS
+• Turn your expression into a circuit with standard gates, NAND only or NOR only.
+• See how many gates and inputs it uses.
+• Simulate it with switches and watch the output change.
+
+FREE SIMULATOR
+Build your own circuits with switches, LEDs and NOT, AND, OR, XOR, NAND, NOR and XNOR gates. It saves automatically.
+
+NUMBER SYSTEMS
+• Convert between binary, octal, decimal and hexadecimal with the full procedure.
+• Two's complement in 8, 16 and 32 bits.
+• Addition, subtraction, multiplication, division and bitwise operations.
+
+LEARN
+Gates, laws with examples you can solve, and the notation the app accepts.
+
+WRITE IT LIKE IN YOUR NOTEBOOK
+NOT: ¬ ! ~ '   AND: · * & or letters together (AB)   OR: +   XOR: ⊕ ^
+
+SHARE YOUR RESULTS
+Send the solution, map, table or circuit as text or as an image.
+
+NO ADS, WORKS OFFLINE
+Everything is calculated on your phone. No account or internet needed, and your history stays on your device.
+
+Available in 16 languages: English, Spanish, Portuguese, French, German, Italian, Russian, Chinese, Japanese, Korean, Hindi, Hebrew, Czech, Slovak, Danish and Finnish.

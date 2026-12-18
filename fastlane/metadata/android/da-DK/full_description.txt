@@ -1,0 +1,43 @@
+BoolLab løser dine opgaver i boolesk algebra og viser, hvordan man når frem til resultatet, så du kan lære af det i stedet for bare at skrive det af.
+
+FORENKLING TRIN FOR TRIN
+• Hvert trin nævner den lov, der bruges: identitet, komplement, absorption, De Morgan, konsensus, distributiv lov og flere, og fremhæver den del, der ændres.
+• Minimal sum af produkter (SOP) og produkt af summer (POS), med Quine–McCluskey-metoden forklaret.
+• Resultatet kontrolleres mod sandhedstabellen for alle kombinationer.
+
+KARNAUGH-KORT
+• Fra 2 til 5 variable, i Gray-kode-rækkefølge.
+• Sæt cellerne til 0, 1 eller X (don't care), og se grupperne og det minimale udtryk med det samme.
+• Skift mellem SOP og POS.
+
+SANDHEDSTABELLER
+• Op til 6 variable og op til 4 udtryk ad gangen.
+• Tjek, om to udtryk er ækvivalente.
+• Redigerbar tabel: angiv udgangene, og få Σm, ΠM og de minimale former.
+
+LOGISKE KREDSLØB
+• Lav dit udtryk om til et kredsløb med almindelige logiske gates, kun NAND eller kun NOR.
+• Se, hvor mange gates og indgange det bruger.
+• Simulér det med kontakter, og se udgangen ændre sig.
+
+FRI SIMULATOR
+Byg dine egne kredsløb med kontakter, lysdioder og NOT-, AND-, OR-, XOR-, NAND-, NOR- og XNOR-gates. Alt gemmes automatisk.
+
+TALSYSTEMER
+• Omregn mellem binær, oktal, decimal og hexadecimal med hele fremgangsmåden.
+• 2-komplement i 8, 16 og 32 bit.
+• Addition, subtraktion, multiplikation, division og bitvise operationer.
+
+LÆR
+Gates, love med eksempler, du selv kan løse, og den notation, appen forstår.
+
+SKRIV SOM I DIT KLADDEHÆFTE
+NOT: ¬ ! ~ '   AND: · * & eller bogstaver sammen (AB)   OR: +   XOR: ⊕ ^
+
+DEL DINE RESULTATER
+Send løsningen, kortet, tabellen eller kredsløbet som tekst eller billede.
+
+UDEN REKLAMER OG OFFLINE
+Alt beregnes på din telefon. Du behøver hverken konto eller internet, og din historik bliver på din enhed.
+
+Fås på 16 sprog: dansk, engelsk, spansk, portugisisk, fransk, tysk, italiensk, russisk, kinesisk, japansk, koreansk, hindi, hebraisk, tjekkisk, slovakisk og finsk.

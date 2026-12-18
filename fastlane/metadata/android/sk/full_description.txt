@@ -1,0 +1,43 @@
+BoolLab vyrieši tvoje príklady z Booleovej algebry a ukáže, ako sa dopracovať k výsledku, takže sa z neho môžeš učiť, a nie ho len odpisovať.
+
+ZJEDNODUŠOVANIE KROK ZA KROKOM
+• Každý krok uvádza použitý zákon: identita, komplement, absorpcia, De Morganove zákony, konsenzus, distributívnosť a ďalšie, a zvýrazní časť, ktorá sa mení.
+• Minimálny súčet súčinov (SOP) a súčin súčtov (POS) s vysvetlenou metódou Quine–McCluskey.
+• Výsledok sa overuje pravdivostnou tabuľkou pre všetky kombinácie.
+
+KARNAUGHOVE MAPY
+• 2 až 5 premenných, v poradí Grayovho kódu.
+• Nastav bunky na 0, 1 alebo X (na hodnote nezáleží) a hneď uvidíš skupiny a minimálny výraz.
+• Prepínanie medzi SOP a POS.
+
+PRAVDIVOSTNÉ TABUĽKY
+• Až 6 premenných a až 4 výrazy naraz.
+• Overenie, či sú dva výrazy ekvivalentné.
+• Upraviteľná tabuľka: nastav výstupy a získaj Σm, ΠM a minimálne formy.
+
+LOGICKÉ OBVODY
+• Preveď výraz na obvod so štandardnými logickými hradlami, len z NAND alebo len z NOR.
+• Uvidíš, koľko hradiel a vstupov obvod používa.
+• Simuluj ho prepínačmi a sleduj, ako sa mení výstup.
+
+VOĽNÝ SIMULÁTOR
+Zostav si vlastné obvody z prepínačov, LED a hradiel NOT, AND, OR, XOR, NAND, NOR a XNOR. Všetko sa ukladá automaticky.
+
+ČÍSELNÉ SÚSTAVY
+• Prevody medzi dvojkovou, osmičkovou, desiatkovou a šestnástkovou sústavou s celým postupom.
+• Dvojkový doplnok v 8, 16 a 32 bitoch.
+• Sčítanie, odčítanie, násobenie, delenie a bitové operácie.
+
+UČ SA
+Hradlá, zákony s príkladmi na precvičenie a zápis, ktorý aplikácia prijíma.
+
+PÍŠ AKO DO ZOŠITA
+NOT: ¬ ! ~ '   AND: · * & alebo písmená vedľa seba (AB)   OR: +   XOR: ⊕ ^
+
+ZDIEĽAJ VÝSLEDKY
+Pošli riešenie, mapu, tabuľku alebo obvod ako text alebo obrázok.
+
+BEZ REKLÁM A OFFLINE
+Všetko sa počíta v telefóne. Nepotrebuješ účet ani internet a história zostáva v tvojom zariadení.
+
+Dostupné v 16 jazykoch: slovenčina, angličtina, španielčina, portugalčina, francúzština, nemčina, taliančina, ruština, čínština, japončina, kórejčina, hindčina, hebrejčina, čeština, dánčina a fínčina.

@@ -98,6 +98,8 @@ class _ConvertTabState extends State<_ConvertTab>
         }),
         const SizedBox(height: 14),
         TextField(
+          // Fórmulas y números se escriben de izquierda a derecha.
+          textDirection: TextDirection.ltr,
           controller: _input,
           inputFormatters: [_digitsFor(_base)],
           textCapitalization: TextCapitalization.characters,
@@ -257,6 +259,8 @@ class _OperateTabState extends State<_OperateTab>
         }),
         const SizedBox(height: 14),
         TextField(
+          // Fórmulas y números se escriben de izquierda a derecha.
+          textDirection: TextDirection.ltr,
           controller: _a,
           inputFormatters: [_digitsFor(_base)],
           textCapitalization: TextCapitalization.characters,
@@ -279,6 +283,8 @@ class _OperateTabState extends State<_OperateTab>
         ),
         const SizedBox(height: 12),
         TextField(
+          // Fórmulas y números se escriben de izquierda a derecha.
+          textDirection: TextDirection.ltr,
           controller: _b,
           inputFormatters: [_digitsFor(shift ? NumberBase.decimal : _base)],
           textCapitalization: TextCapitalization.characters,
@@ -373,6 +379,12 @@ class _ValueRow extends StatelessWidget {
           Expanded(
             child: SelectableText(
               text,
+              // Dígitos y operaciones de izquierda a derecha, también en hebreo.
+              textDirection: TextDirection.ltr,
+              // Junto a su etiqueta: a la derecha si la interfaz es RTL.
+              textAlign: Directionality.of(context) == TextDirection.rtl
+                  ? TextAlign.right
+                  : TextAlign.left,
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
@@ -419,6 +431,8 @@ class _Mono extends StatelessWidget {
     ),
     child: SelectableText(
       text,
+      // Dígitos y operaciones de izquierda a derecha, también en hebreo.
+      textDirection: TextDirection.ltr,
       style: const TextStyle(
         fontFamily: 'monospace',
         fontSize: 14,

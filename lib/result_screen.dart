@@ -315,7 +315,7 @@ class _LawRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 SelectableText(
-                  '= ${step.result}',
+                  ltrMath('= ${step.result}'),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -439,64 +439,69 @@ class TruthTableView extends StatelessWidget {
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: DataTable(
-          columnSpacing: 22,
-          headingRowHeight: 42,
-          dataRowMinHeight: 36,
-          dataRowMaxHeight: 40,
-          headingTextStyle: const TextStyle(
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF111111),
-          ),
-          dataTextStyle: const TextStyle(color: Color(0xFF374151)),
-          columns: [
-            const DataColumn(label: Text('#')),
-            for (final variable in variables) DataColumn(label: Text(variable)),
-            for (final name in columns.keys) DataColumn(label: Text(name)),
-          ],
-          rows: [
-            for (var row = 0; row < rows; row++)
-              DataRow(
-                color: highlightDifferences && differs(row)
-                    ? const WidgetStatePropertyAll(Color(0xFFFEF2F2))
-                    : null,
-                cells: [
-                  DataCell(
-                    Text(
-                      '$row',
-                      style: const TextStyle(color: Color(0xFF9CA3AF)),
-                    ),
-                  ),
-                  for (var i = 0; i < variables.length; i++)
+        child: Directionality(
+          // Tablas y mapas siempre de izquierda a derecha, también en hebreo.
+          textDirection: TextDirection.ltr,
+          child: DataTable(
+            columnSpacing: 22,
+            headingRowHeight: 42,
+            dataRowMinHeight: 36,
+            dataRowMaxHeight: 40,
+            headingTextStyle: const TextStyle(
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF111111),
+            ),
+            dataTextStyle: const TextStyle(color: Color(0xFF374151)),
+            columns: [
+              const DataColumn(label: Text('#')),
+              for (final variable in variables)
+                DataColumn(label: Text(variable)),
+              for (final name in columns.keys) DataColumn(label: Text(name)),
+            ],
+            rows: [
+              for (var row = 0; row < rows; row++)
+                DataRow(
+                  color: highlightDifferences && differs(row)
+                      ? const WidgetStatePropertyAll(Color(0xFFFEF2F2))
+                      : null,
+                  cells: [
                     DataCell(
                       Text(
-                        row & (1 << (variables.length - i - 1)) != 0
-                            ? '1'
-                            : '0',
+                        '$row',
+                        style: const TextStyle(color: Color(0xFF9CA3AF)),
                       ),
                     ),
-                  for (final entry in columns.entries)
-                    DataCell(
-                      Text(
-                        switch (entry.value[row]) {
-                          true => '1',
-                          false => '0',
-                          null => 'X',
-                        },
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: entry.value[row] == true
-                              ? const Color(0xFF2563EB)
-                              : const Color(0xFF111111),
+                    for (var i = 0; i < variables.length; i++)
+                      DataCell(
+                        Text(
+                          row & (1 << (variables.length - i - 1)) != 0
+                              ? '1'
+                              : '0',
                         ),
                       ),
-                      onTap: onTapOutput == null
-                          ? null
-                          : () => onTapOutput!(row, entry.key),
-                    ),
-                ],
-              ),
-          ],
+                    for (final entry in columns.entries)
+                      DataCell(
+                        Text(
+                          switch (entry.value[row]) {
+                            true => '1',
+                            false => '0',
+                            null => 'X',
+                          },
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: entry.value[row] == true
+                                ? const Color(0xFF2563EB)
+                                : const Color(0xFF111111),
+                          ),
+                        ),
+                        onTap: onTapOutput == null
+                            ? null
+                            : () => onTapOutput!(row, entry.key),
+                      ),
+                  ],
+                ),
+            ],
+          ),
         ),
       ),
     );

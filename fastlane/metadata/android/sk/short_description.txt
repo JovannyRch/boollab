@@ -1,0 +1,1 @@
+Zjednodušuj booleovské výrazy krok za krokom, s Karnaughovými mapami a obvodmi.

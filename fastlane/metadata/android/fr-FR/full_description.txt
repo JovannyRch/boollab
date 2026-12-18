@@ -1,0 +1,43 @@
+BoolLab résout vos exercices d'algèbre de Boole et vous montre comment arriver au résultat, pour que vous puissiez l'étudier et pas seulement le recopier.
+
+SIMPLIFICATION PAS À PAS
+• Chaque étape indique la loi appliquée : identité, complément, absorption, De Morgan, consensus, distributivité et plus encore, et met en évidence la partie qui change.
+• Formes minimales en somme de produits (SOP) et produit de sommes (POS), avec la méthode de Quine–McCluskey expliquée.
+• Le résultat est vérifié par la table de vérité pour toutes les combinaisons.
+
+TABLEAUX DE KARNAUGH
+• De 2 à 5 variables, dans l'ordre du code de Gray.
+• Remplissez les cases avec 0, 1 ou X (état indifférent) et voyez instantanément les regroupements et l'expression minimale.
+• Passez de SOP à POS en un geste.
+
+TABLES DE VÉRITÉ
+• Jusqu'à 6 variables et jusqu'à 4 expressions à la fois.
+• Vérifiez si deux expressions sont équivalentes.
+• Table modifiable : choisissez les sorties et obtenez Σm, ΠM et les formes minimales.
+
+CIRCUITS LOGIQUES
+• Transformez votre expression en circuit avec des portes logiques classiques, uniquement NAND ou uniquement NOR.
+• Voyez combien de portes et d'entrées il utilise.
+• Simulez-le avec des interrupteurs et observez la sortie changer.
+
+SIMULATEUR LIBRE
+Construisez vos propres circuits avec des interrupteurs, des LED et des portes NOT, AND, OR, XOR, NAND, NOR et XNOR. L'enregistrement est automatique.
+
+SYSTÈMES DE NUMÉRATION
+• Convertissez entre binaire, octal, décimal et hexadécimal avec la démarche complète.
+• Complément à deux sur 8, 16 et 32 bits.
+• Addition, soustraction, multiplication, division et opérations bit à bit.
+
+APPRENDRE
+Les portes logiques, les lois avec des exemples à résoudre et la notation acceptée par l'app.
+
+ÉCRIVEZ COMME DANS VOTRE CAHIER
+NOT: ¬ ! ~ '   AND: · * & ou lettres accolées (AB)   OR: +   XOR: ⊕ ^
+
+PARTAGEZ VOS RÉSULTATS
+Envoyez la solution, le tableau de Karnaugh, la table ou le circuit sous forme de texte ou d'image.
+
+SANS PUBLICITÉ ET HORS LIGNE
+Tout est calculé sur votre téléphone. Aucun compte ni connexion Internet requis, et votre historique reste sur votre appareil.
+
+Disponible en 16 langues : français, anglais, espagnol, portugais, allemand, italien, russe, chinois, japonais, coréen, hindi, hébreu, tchèque, slovaque, danois et finnois.

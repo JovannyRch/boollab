@@ -1,0 +1,1 @@
+Simplifique expressões booleanas passo a passo, com Karnaugh e circuitos.

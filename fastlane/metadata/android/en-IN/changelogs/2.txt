@@ -1,0 +1,2 @@
+• BoolLab now speaks 16 languages: French, German, Italian, Russian, Chinese, Japanese, Korean, Hindi, Hebrew, Czech, Slovak, Danish and Finnish join English, Spanish and Portuguese.
+• Change the language from inside the app.

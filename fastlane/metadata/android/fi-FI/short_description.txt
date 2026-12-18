@@ -1,0 +1,1 @@
+Sievennä Boolen lausekkeita vaihe vaiheelta, mukana Karnaugh-kartat ja piirit.

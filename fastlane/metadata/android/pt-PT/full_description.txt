@@ -1,0 +1,43 @@
+O BoolLab resolve seus exercícios de álgebra booleana e mostra como chegar ao resultado, para você estudar e não apenas copiar.
+
+SIMPLIFICAÇÃO PASSO A PASSO
+• Cada passo mostra a lei aplicada: identidade, complemento, absorção, De Morgan, consenso, distributiva e mais, e destaca a parte que muda.
+• Formas mínimas em soma de produtos (SOP) e produto de somas (POS), com o método de Quine–McCluskey explicado.
+• O resultado é conferido com a tabela-verdade em todas as combinações.
+
+MAPAS DE KARNAUGH
+• De 2 a 5 variáveis, em ordem Gray.
+• Edite as células com 0, 1 ou X (irrelevante) e veja os grupos e a expressão mínima na hora.
+• Alterne entre SOP e POS.
+
+TABELAS-VERDADE
+• Até 6 variáveis e até 4 expressões ao mesmo tempo.
+• Verifique se duas expressões são equivalentes.
+• Tabela editável: marque as saídas e obtenha Σm, ΠM e as formas mínimas.
+
+CIRCUITOS LÓGICOS
+• Transforme sua expressão em um circuito com portas comuns, só NAND ou só NOR.
+• Veja quantas portas e entradas ele usa.
+• Simule com interruptores e veja a saída mudar.
+
+SIMULADOR LIVRE
+Monte seus próprios circuitos com interruptores, LEDs e portas NOT, AND, OR, XOR, NAND, NOR e XNOR. Salva automaticamente.
+
+SISTEMAS NUMÉRICOS
+• Converta entre binário, octal, decimal e hexadecimal com o procedimento completo.
+• Complemento de 2 em 8, 16 e 32 bits.
+• Soma, subtração, multiplicação, divisão e operações bit a bit.
+
+APRENDA
+Portas, leis com exemplos que você pode resolver e a notação que o app aceita.
+
+ESCREVA COMO NO SEU CADERNO
+NOT: ¬ ! ~ '   AND: · * & ou letras juntas (AB)   OR: +   XOR: ⊕ ^
+
+COMPARTILHE SEUS RESULTADOS
+Envie a solução, o mapa, a tabela ou o circuito como texto ou imagem.
+
+SEM ANÚNCIOS E SEM INTERNET
+Tudo é calculado no seu celular. Não precisa de conta nem de internet, e seu histórico fica no seu aparelho.
+
+Disponível em 16 idiomas: português, espanhol, inglês, francês, alemão, italiano, russo, chinês, japonês, coreano, hindi, hebraico, tcheco, eslovaco, dinamarquês e finlandês.

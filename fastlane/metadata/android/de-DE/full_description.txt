@@ -1,0 +1,43 @@
+BoolLab löst deine Aufgaben zur booleschen Algebra und zeigt dir den Lösungsweg, damit du ihn nachvollziehen kannst, statt ihn nur abzuschreiben.
+
+VEREINFACHUNG SCHRITT FÜR SCHRITT
+• Jeder Schritt nennt das angewendete Gesetz: Identität, Komplement, Absorption, De Morgan, Konsensus, Distributivgesetz und mehr, und hebt den Teil hervor, der sich ändert.
+• Minimale Summe von Produkten (SOP, DNF) und Produkt von Summen (POS, KNF), mit erklärtem Quine–McCluskey-Verfahren.
+• Das Ergebnis wird für jede Belegung mit der Wahrheitstabelle geprüft.
+
+KARNAUGH-DIAGRAMME (KV-DIAGRAMME)
+• 2 bis 5 Variablen, in Gray-Code-Reihenfolge.
+• Setze Zellen auf 0, 1 oder X (don't care) und sieh sofort die Blöcke und den minimalen Ausdruck.
+• Wechsle zwischen SOP und POS.
+
+WAHRHEITSTABELLEN
+• Bis zu 6 Variablen und bis zu 4 Ausdrücke gleichzeitig.
+• Prüfe, ob zwei Ausdrücke äquivalent sind.
+• Bearbeitbare Tabelle: Lege die Ausgänge fest und erhalte Σm, ΠM und die Minimalformen.
+
+LOGISCHE SCHALTUNGEN
+• Wandle deinen Ausdruck in eine Schaltung mit Standardgattern, nur mit NAND oder nur mit NOR um.
+• Sieh, wie viele Gatter und Eingänge sie benötigt.
+• Simuliere sie mit Schaltern und beobachte, wie sich der Ausgang ändert.
+
+FREIER SIMULATOR
+Baue eigene Schaltungen mit Schaltern, LEDs und NOT-, AND-, OR-, XOR-, NAND-, NOR- und XNOR-Gattern. Alles wird automatisch gespeichert.
+
+ZAHLENSYSTEME
+• Umrechnung zwischen Binär-, Oktal-, Dezimal- und Hexadezimalsystem mit vollständigem Rechenweg.
+• Zweierkomplement mit 8, 16 und 32 Bit.
+• Addition, Subtraktion, Multiplikation, Division und bitweise Operationen.
+
+LERNEN
+Gatter, Gesetze mit Beispielen zum Selbstlösen und die Schreibweise, die die App versteht.
+
+SCHREIB WIE IN DEINEM HEFT
+NOT: ¬ ! ~ '   AND: · * & oder Buchstaben nebeneinander (AB)   OR: +   XOR: ⊕ ^
+
+TEILE DEINE ERGEBNISSE
+Sende die Lösung, das Diagramm, die Tabelle oder die Schaltung als Text oder Bild.
+
+OHNE WERBUNG, AUCH OFFLINE
+Alles wird auf deinem Handy berechnet. Du brauchst weder Konto noch Internet, und dein Verlauf bleibt auf deinem Gerät.
+
+Verfügbar in 16 Sprachen: Deutsch, Englisch, Spanisch, Portugiesisch, Französisch, Italienisch, Russisch, Chinesisch, Japanisch, Koreanisch, Hindi, Hebräisch, Tschechisch, Slowakisch, Dänisch und Finnisch.

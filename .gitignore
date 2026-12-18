@@ -45,3 +45,17 @@ app.*.map.json
 /android/app/release
 
 __pycache__/
+/android/app/profile
+/android/app/release
+
+# fastlane: run artifacts and any Play service-account key
+fastlane/report.xml
+fastlane/README.md
+fastlane/Preview.html
+fastlane/test_output
+*play*key*.json
+*service-account*.json
+fastlane/play_current/
+
+# Store screenshots: rebuilt by tool/store_screenshots/build.sh
+fastlane/metadata/android/*/images/

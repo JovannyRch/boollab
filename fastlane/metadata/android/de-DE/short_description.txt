@@ -1,0 +1,1 @@
+Boolesche Ausdrücke schrittweise vereinfachen, mit Karnaugh und Schaltungen.

@@ -36,9 +36,6 @@ class BooleanApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const ink = Color(0xFF111111);
-    const canvas = Color(0xFFFFFFFF);
-
     return ValueListenableBuilder<Locale?>(
       valueListenable: LocaleController.instance,
       builder: (context, locale, _) => MaterialApp(
@@ -47,76 +44,74 @@ class BooleanApp extends StatelessWidget {
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        theme: ThemeData(
-          useMaterial3: true,
-          scaffoldBackgroundColor: canvas,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: ink,
-            primary: ink,
-            surface: canvas,
-            // Acento azul de la marca para chips, segmentos y botones tonales.
-            secondaryContainer: const Color(0xFFE6EFFE),
-            onSecondaryContainer: const Color(0xFF1D4ED8),
-          ),
-          textTheme: const TextTheme(
-            headlineLarge: TextStyle(
-              fontSize: 36,
-              height: 1.08,
-              fontWeight: FontWeight.w600,
-              letterSpacing: -1.2,
-              color: ink,
-            ),
-            titleLarge: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w600,
-              letterSpacing: -0.3,
-            ),
-            titleMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-            bodyLarge: TextStyle(
-              fontSize: 16,
-              height: 1.5,
-              color: Color(0xFF374151),
-            ),
-            bodyMedium: TextStyle(
-              fontSize: 14,
-              height: 1.45,
-              color: Color(0xFF5F6670),
-            ),
-            labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-          ),
-          filledButtonTheme: FilledButtonThemeData(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(48, 52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-          ),
-          inputDecorationTheme: InputDecorationTheme(
-            filled: true,
-            fillColor: canvas,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 16,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: ink, width: 1.5),
-            ),
-          ),
-        ),
+        theme: boolLabTheme(),
         home: home,
       ),
     );
   }
+}
+
+/// Tema de la app; las capturas de Play le agregan fuentes de respaldo.
+ThemeData boolLabTheme() {
+  const ink = Color(0xFF111111);
+  const canvas = Color(0xFFFFFFFF);
+  return ThemeData(
+    useMaterial3: true,
+    scaffoldBackgroundColor: canvas,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: ink,
+      primary: ink,
+      surface: canvas,
+      // Acento azul de la marca para chips, segmentos y botones tonales.
+      secondaryContainer: const Color(0xFFE6EFFE),
+      onSecondaryContainer: const Color(0xFF1D4ED8),
+    ),
+    textTheme: const TextTheme(
+      headlineLarge: TextStyle(
+        fontSize: 36,
+        height: 1.08,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -1.2,
+        color: ink,
+      ),
+      titleLarge: TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.3,
+      ),
+      titleMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+      bodyLarge: TextStyle(fontSize: 16, height: 1.5, color: Color(0xFF374151)),
+      bodyMedium: TextStyle(
+        fontSize: 14,
+        height: 1.45,
+        color: Color(0xFF5F6670),
+      ),
+      labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(48, 52),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: canvas,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: ink, width: 1.5),
+      ),
+    ),
+  );
 }
 
 class HomeScreen extends StatefulWidget {
@@ -367,24 +362,28 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        TextField(
-                          controller: _expression,
-                          textCapitalization: TextCapitalization.characters,
-                          decoration:
-                              InputDecoration(
-                                labelText: context.l.expressionLabel,
-                                hintText: 'A·B + ¬C',
-                                prefixText: 'f =  ',
-                              ).copyWith(
-                                errorText: _error == null
-                                    ? null
-                                    : errorText(context.l, _error!),
-                              ),
-                          textInputAction: TextInputAction.done,
-                          onChanged: (_) {
-                            if (_error != null) setState(() => _error = null);
-                          },
-                          onSubmitted: (_) => _solve(),
+                        Directionality(
+                          // La fórmula y su «f =» van de izquierda a derecha, también en hebreo.
+                          textDirection: TextDirection.ltr,
+                          child: TextField(
+                            controller: _expression,
+                            textCapitalization: TextCapitalization.characters,
+                            decoration:
+                                InputDecoration(
+                                  labelText: context.l.expressionLabel,
+                                  hintText: 'A·B + ¬C',
+                                  prefixText: 'f =  ',
+                                ).copyWith(
+                                  errorText: _error == null
+                                      ? null
+                                      : errorText(context.l, _error!),
+                                ),
+                            textInputAction: TextInputAction.done,
+                            onChanged: (_) {
+                              if (_error != null) setState(() => _error = null);
+                            },
+                            onSubmitted: (_) => _solve(),
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Wrap(
@@ -462,7 +461,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 dense: true,
                                 leading: const Icon(Icons.history_rounded),
                                 title: Text(entry.expression),
-                                subtitle: Text('= ${entry.result}'),
+                                subtitle: Text(ltrMath('= ${entry.result}')),
                                 onTap: () =>
                                     _expression.text = entry.expression,
                               ),

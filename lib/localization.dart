@@ -20,10 +20,27 @@ class LocaleController extends ValueNotifier<Locale?> {
 
   static final instance = LocaleController._();
   static const _key = 'locale';
-  static const supported = ['es', 'en', 'pt'];
+  static List<String> get supported => names.keys.toList();
 
   /// Nombre de cada idioma en su propio idioma.
-  static const names = {'es': 'Español', 'en': 'English', 'pt': 'Português'};
+  static const names = {
+    'es': 'Español',
+    'en': 'English',
+    'pt': 'Português',
+    'fr': 'Français',
+    'de': 'Deutsch',
+    'it': 'Italiano',
+    'ru': 'Русский',
+    'zh': '中文',
+    'ja': '日本語',
+    'ko': '한국어',
+    'hi': 'हिन्दी',
+    'he': 'עברית',
+    'cs': 'Čeština',
+    'sk': 'Slovenčina',
+    'da': 'Dansk',
+    'fi': 'Suomi',
+  };
 
   Future<void> load() async {
     try {
@@ -153,3 +170,7 @@ String partName(AppLocalizations l, GateType type) => switch (type) {
   GateType.constant => l.partConstant,
   _ => l.partGate(type.name.toUpperCase()),
 };
+
+/// Aísla una fórmula como texto de izquierda a derecha (U+2066…U+2069), para
+/// que en hebreo no se inviertan el «=» inicial ni los paréntesis.
+String ltrMath(String text) => '\u2066$text\u2069';

@@ -1,0 +1,43 @@
+BoolLab ratkaisee Boolen algebran tehtäväsi ja näyttää, miten vastaukseen päästään, jotta voit oppia ratkaisun etkä vain kopioida sitä.
+
+SIEVENTÄMINEN VAIHE VAIHEELTA
+• Jokainen vaihe nimeää käytetyn lain: identiteetti, komplementti, absorptio, De Morgan, konsensus, osittelulaki ja muita, ja korostaa muuttuvan osan.
+• Minimaalinen tulojen summa (SOP) ja summien tulo (POS), ja Quine–McCluskey-menetelmä selitettynä.
+• Tulos tarkistetaan totuustaulua vasten kaikilla yhdistelmillä.
+
+KARNAUGH-KARTAT
+• 2–5 muuttujaa, Gray-koodin järjestyksessä.
+• Aseta soluihin 0, 1 tai X (ei väliä) ja näe ryhmät ja minimaalinen lauseke heti.
+• Vaihda SOP- ja POS-muodon välillä.
+
+TOTUUSTAULUT
+• Enintään 6 muuttujaa ja enintään 4 lauseketta kerralla.
+• Tarkista, ovatko kaksi lauseketta yhtäpitäviä.
+• Muokattava taulu: aseta lähdöt ja saat Σm, ΠM ja minimaaliset muodot.
+
+LOGIIKKAPIIRIT
+• Muunna lauseke piiriksi tavallisilla logiikkaporteilla, pelkillä NAND- tai pelkillä NOR-porteilla.
+• Näe, montako porttia ja tuloa piiri käyttää.
+• Simuloi sitä kytkimillä ja seuraa, miten lähtö muuttuu.
+
+VAPAA SIMULAATTORI
+Rakenna omia piirejä kytkimillä, LEDeillä sekä NOT-, AND-, OR-, XOR-, NAND-, NOR- ja XNOR-porteilla. Kaikki tallentuu automaattisesti.
+
+LUKUJÄRJESTELMÄT
+• Muunnokset binääri-, oktaali-, desimaali- ja heksadesimaalijärjestelmän välillä kaikkine välivaiheineen.
+• Kahden komplementti 8, 16 ja 32 bitillä.
+• Yhteen-, vähennys-, kerto- ja jakolasku sekä bittioperaatiot.
+
+OPI
+Portit, lait esimerkeillä, jotka voit ratkaista itse, ja sovelluksen hyväksymä merkintätapa.
+
+KIRJOITA KUIN VIHKOOSI
+NOT: ¬ ! ~ '   AND: · * & tai kirjaimet vierekkäin (AB)   OR: +   XOR: ⊕ ^
+
+JAA TULOKSESI
+Lähetä ratkaisu, kartta, taulu tai piiri tekstinä tai kuvana.
+
+EI MAINOKSIA, TOIMII ILMAN YHTEYTTÄ
+Kaikki lasketaan puhelimessasi. Et tarvitse tiliä etkä internetyhteyttä, ja historiasi pysyy laitteellasi.
+
+Saatavilla 16 kielellä: suomi, englanti, espanja, portugali, ranska, saksa, italia, venäjä, kiina, japani, korea, hindi, heprea, tšekki, slovakki ja tanska.

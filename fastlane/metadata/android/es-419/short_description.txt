@@ -1,0 +1,1 @@
+Simplifica expresiones booleanas paso a paso, con Karnaugh y circuitos.

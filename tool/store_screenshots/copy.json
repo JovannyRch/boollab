@@ -1,0 +1,630 @@
+{
+  "locales": {
+    "es-419": [
+      "es",
+      "es"
+    ],
+    "es-ES": [
+      "es",
+      "es"
+    ],
+    "en-US": [
+      "en",
+      "en"
+    ],
+    "en-IN": [
+      "en",
+      "en"
+    ],
+    "pt-BR": [
+      "pt",
+      "pt"
+    ],
+    "pt-PT": [
+      "pt",
+      "pt"
+    ],
+    "fr-FR": [
+      "fr",
+      "fr"
+    ],
+    "fr-CA": [
+      "fr",
+      "fr"
+    ],
+    "de-DE": [
+      "de",
+      "de"
+    ],
+    "it-IT": [
+      "it",
+      "it"
+    ],
+    "ru-RU": [
+      "ru",
+      "ru"
+    ],
+    "zh-CN": [
+      "zh",
+      "zh"
+    ],
+    "ja-JP": [
+      "ja",
+      "ja"
+    ],
+    "hi-IN": [
+      "hi",
+      "hi"
+    ],
+    "cs-CZ": [
+      "cs",
+      "cs"
+    ],
+    "da-DK": [
+      "da",
+      "da"
+    ],
+    "fi-FI": [
+      "fi",
+      "fi"
+    ],
+    "iw-IL": [
+      "he",
+      "he"
+    ],
+    "ko-KR": [
+      "ko",
+      "ko"
+    ],
+    "sk": [
+      "sk",
+      "sk"
+    ]
+  },
+  "copy": {
+    "es": {
+      "1_solution": [
+        "Cada paso, con su ley",
+        "Simplifica y entiende por qué: SOP, POS y comprobación"
+      ],
+      "2_karnaugh": [
+        "Mapas de Karnaugh de 2 a 5 variables",
+        "Grupos en color y la expresión mínima al instante"
+      ],
+      "3_circuit": [
+        "Tu expresión hecha circuito",
+        "Compuertas comunes, solo NAND o solo NOR"
+      ],
+      "4_simulator": [
+        "Arma y prueba circuitos",
+        "Interruptores, LED y 7 compuertas en un simulador libre"
+      ],
+      "5_truth_table": [
+        "Tablas de verdad y equivalencias",
+        "Hasta 6 variables y 4 salidas a la vez"
+      ],
+      "6_numbers": [
+        "Binario, octal, decimal y hex",
+        "Conversiones con el procedimiento completo"
+      ],
+      "7_home": [
+        "Escribe como en tu cuaderno",
+        "¬ · + ⊕ y todas tus herramientas a un toque"
+      ],
+      "8_learn": [
+        "Aprende compuertas y leyes",
+        "Con ejemplos que puedes resolver paso a paso"
+      ]
+    },
+    "en": {
+      "1_solution": [
+        "Every step names its law",
+        "Simplify and see why: SOP, POS and a truth-table check"
+      ],
+      "2_karnaugh": [
+        "Karnaugh maps, 2 to 5 variables",
+        "Color-coded groups and the minimal expression instantly"
+      ],
+      "3_circuit": [
+        "Turn any expression into a circuit",
+        "Standard gates, NAND-only or NOR-only"
+      ],
+      "4_simulator": [
+        "Build and test circuits",
+        "Switches, LEDs and 7 gate types in a free-form simulator"
+      ],
+      "5_truth_table": [
+        "Truth tables and equivalence",
+        "Up to 6 variables and 4 outputs at once"
+      ],
+      "6_numbers": [
+        "Binary, octal, decimal, hex",
+        "Conversions with the full working shown"
+      ],
+      "7_home": [
+        "Type it like in your notebook",
+        "¬ · + ⊕ and every tool one tap away"
+      ],
+      "8_learn": [
+        "Learn gates and laws",
+        "With examples you can solve step by step"
+      ]
+    },
+    "pt": {
+      "1_solution": [
+        "Cada passo, com sua lei",
+        "Simplifique e entenda o porquê: SOP, POS e verificação"
+      ],
+      "2_karnaugh": [
+        "Mapas de Karnaugh, 2 a 5 variáveis",
+        "Grupos coloridos e a expressão mínima na hora"
+      ],
+      "3_circuit": [
+        "Sua expressão vira circuito",
+        "Portas comuns, só NAND ou só NOR"
+      ],
+      "4_simulator": [
+        "Monte e teste circuitos",
+        "Chaves, LED e 7 portas em um simulador livre"
+      ],
+      "5_truth_table": [
+        "Tabelas-verdade e equivalências",
+        "Até 6 variáveis e 4 saídas ao mesmo tempo"
+      ],
+      "6_numbers": [
+        "Binário, octal, decimal e hex",
+        "Conversões com o procedimento completo"
+      ],
+      "7_home": [
+        "Escreva como no seu caderno",
+        "¬ · + ⊕ e todas as suas ferramentas a um toque"
+      ],
+      "8_learn": [
+        "Aprenda portas e leis",
+        "Com exemplos que você resolve passo a passo"
+      ]
+    },
+    "fr": {
+      "1_solution": [
+        "Chaque étape, avec sa loi",
+        "Simplifie et comprends pourquoi : SOP, POS et vérification"
+      ],
+      "2_karnaugh": [
+        "Tableaux de Karnaugh, 2 à 5 variables",
+        "Groupes en couleur et expression minimale immédiate"
+      ],
+      "3_circuit": [
+        "Ton expression en circuit",
+        "Portes standard, NAND seules ou NOR seules"
+      ],
+      "4_simulator": [
+        "Construis et teste des circuits",
+        "Interrupteurs, LED et 7 portes dans un simulateur libre"
+      ],
+      "5_truth_table": [
+        "Tables de vérité et équivalences",
+        "Jusqu'à 6 variables et 4 sorties à la fois"
+      ],
+      "6_numbers": [
+        "Binaire, octal, décimal et hexa",
+        "Conversions avec la démarche complète"
+      ],
+      "7_home": [
+        "Écris comme dans ton cahier",
+        "¬ · + ⊕ et tous tes outils à portée de main"
+      ],
+      "8_learn": [
+        "Apprends les portes et les lois",
+        "Avec des exemples à résoudre étape par étape"
+      ]
+    },
+    "de": {
+      "1_solution": [
+        "Jeder Schritt mit seinem Gesetz",
+        "Vereinfache und verstehe warum: SOP, POS und Prüfung"
+      ],
+      "2_karnaugh": [
+        "KV-Diagramme mit 2 bis 5 Variablen",
+        "Farbige Gruppen und sofort der minimale Ausdruck"
+      ],
+      "3_circuit": [
+        "Dein Ausdruck als Schaltung",
+        "Standardgatter, nur NAND oder nur NOR"
+      ],
+      "4_simulator": [
+        "Schaltungen bauen und testen",
+        "Schalter, LEDs und 7 Gatter in einem freien Simulator"
+      ],
+      "5_truth_table": [
+        "Wahrheitstabellen und Äquivalenz",
+        "Bis zu 6 Variablen und 4 Ausgänge gleichzeitig"
+      ],
+      "6_numbers": [
+        "Binär, oktal, dezimal und hex",
+        "Umrechnungen mit vollständigem Lösungsweg"
+      ],
+      "7_home": [
+        "Schreib wie in deinem Heft",
+        "¬ · + ⊕ und alle Werkzeuge nur einen Tipp entfernt"
+      ],
+      "8_learn": [
+        "Lerne Gatter und Gesetze",
+        "Mit Beispielen, die du Schritt für Schritt löst"
+      ]
+    },
+    "it": {
+      "1_solution": [
+        "Ogni passo, con la sua legge",
+        "Semplifica e capisci perché: SOP, POS e verifica"
+      ],
+      "2_karnaugh": [
+        "Mappe di Karnaugh da 2 a 5 variabili",
+        "Gruppi colorati e l'espressione minima all'istante"
+      ],
+      "3_circuit": [
+        "Dall'espressione al circuito",
+        "Porte standard, solo NAND o solo NOR"
+      ],
+      "4_simulator": [
+        "Costruisci e prova circuiti",
+        "Interruttori, LED e 7 porte in un simulatore libero"
+      ],
+      "5_truth_table": [
+        "Tabelle di verità ed equivalenze",
+        "Fino a 6 variabili e 4 uscite insieme"
+      ],
+      "6_numbers": [
+        "Binario, ottale, decimale, hex",
+        "Conversioni con il procedimento completo"
+      ],
+      "7_home": [
+        "Scrivi come sul tuo quaderno",
+        "¬ · + ⊕ e tutti i tuoi strumenti a un tocco"
+      ],
+      "8_learn": [
+        "Impara porte e leggi",
+        "Con esempi da risolvere passo dopo passo"
+      ]
+    },
+    "ru": {
+      "1_solution": [
+        "Каждый шаг — с законом",
+        "Упрощай и понимай, почему: SOP, POS и проверка"
+      ],
+      "2_karnaugh": [
+        "Карты Карно от 2 до 5 переменных",
+        "Цветные группы и минимальная формула сразу"
+      ],
+      "3_circuit": [
+        "Твоё выражение в виде схемы",
+        "Обычные вентили, только NAND или только NOR"
+      ],
+      "4_simulator": [
+        "Собирай и проверяй схемы",
+        "Переключатели, LED и 7 вентилей в свободном симуляторе"
+      ],
+      "5_truth_table": [
+        "Таблицы истинности и равносильность",
+        "До 6 переменных и 4 выходов одновременно"
+      ],
+      "6_numbers": [
+        "Системы счисления: 2, 8, 10, 16",
+        "Перевод с полным ходом решения"
+      ],
+      "7_home": [
+        "Пиши как в тетради",
+        "¬ · + ⊕ и все инструменты в одно касание"
+      ],
+      "8_learn": [
+        "Изучай вентили и законы",
+        "С примерами, которые решаешь шаг за шагом"
+      ]
+    },
+    "zh": {
+      "1_solution": [
+        "每一步|都标明定律",
+        "化简并理解原因：|SOP、POS|和验证"
+      ],
+      "2_karnaugh": [
+        "卡诺图|2到5个变量",
+        "彩色分组，|即时得出最简表达式"
+      ],
+      "3_circuit": [
+        "把表达式|变成电路",
+        "常用逻辑门、|仅 NAND 或仅 NOR"
+      ],
+      "4_simulator": [
+        "搭建|并测试电路",
+        "开关、LED 和 7 种门，|尽在自由模拟器"
+      ],
+      "5_truth_table": [
+        "真值表|与等价判断",
+        "最多 6 个变量、|4 个输出同时计算"
+      ],
+      "6_numbers": [
+        "二、八、十、|十六进制",
+        "进制转换|附完整步骤"
+      ],
+      "7_home": [
+        "像在笔记本上|一样书写",
+        "¬ · + ⊕ 与所有工具|一触即达"
+      ],
+      "8_learn": [
+        "学习逻辑门|与定律",
+        "附带可逐步|求解的例题"
+      ]
+    },
+    "ja": {
+      "1_solution": [
+        "各ステップに|法則を表示",
+        "簡単化して理由もわかる：|SOP・POS・検証"
+      ],
+      "2_karnaugh": [
+        "カルノー図|2〜5変数",
+        "色分けしたグループと|最簡形をすぐに表示"
+      ],
+      "3_circuit": [
+        "式を|回路に変換",
+        "標準ゲート、|NANDのみ・NORのみ"
+      ],
+      "4_simulator": [
+        "回路を作って|試そう",
+        "スイッチ・LED・7種のゲートで|自由にシミュレーション"
+      ],
+      "5_truth_table": [
+        "真理値表と|等価性",
+        "最大6変数・|4出力を同時に"
+      ],
+      "6_numbers": [
+        "2進・8進・|10進・16進",
+        "変換の手順を|すべて表示"
+      ],
+      "7_home": [
+        "ノートと同じように|書ける",
+        "¬ · + ⊕ と全ツールに|ワンタップで"
+      ],
+      "8_learn": [
+        "ゲートと法則を|学ぼう",
+        "ステップごとに解ける|例題つき"
+      ]
+    },
+    "hi": {
+      "1_solution": [
+        "हर चरण, अपने नियम के साथ",
+        "सरल करें और समझें क्यों: SOP, POS और जाँच"
+      ],
+      "2_karnaugh": [
+        "कार्नो मैप, 2 से 5 वेरिएबल",
+        "रंगीन समूह और तुरंत न्यूनतम एक्सप्रेशन"
+      ],
+      "3_circuit": [
+        "आपका एक्सप्रेशन बना सर्किट",
+        "सामान्य गेट, केवल NAND या केवल NOR"
+      ],
+      "4_simulator": [
+        "सर्किट बनाएँ और जाँचें",
+        "स्विच, LED और 7 गेट वाला खुला सिम्युलेटर"
+      ],
+      "5_truth_table": [
+        "ट्रुथ टेबल और समतुल्यता",
+        "एक साथ 6 वेरिएबल और 4 आउटपुट तक"
+      ],
+      "6_numbers": [
+        "बाइनरी, ऑक्टल, डेसिमल, हेक्स",
+        "पूरी विधि के साथ रूपांतरण"
+      ],
+      "7_home": [
+        "अपनी कॉपी की तरह लिखें",
+        "¬ · + ⊕ और सारे टूल बस एक टैप पर"
+      ],
+      "8_learn": [
+        "गेट और नियम सीखें",
+        "उदाहरणों के साथ, जिन्हें चरण-दर-चरण हल करें"
+      ]
+    },
+    "cs": {
+      "1_solution": [
+        "Každý krok i se zákonem",
+        "Zjednoduš a pochop proč: SOP, POS a kontrola"
+      ],
+      "2_karnaugh": [
+        "Karnaughovy mapy: 2 až 5 proměnných",
+        "Barevné skupiny a minimální výraz okamžitě"
+      ],
+      "3_circuit": [
+        "Tvůj výraz jako obvod",
+        "Běžná hradla, jen NAND nebo jen NOR"
+      ],
+      "4_simulator": [
+        "Sestav a otestuj obvody",
+        "Spínače, LED a 7 hradel ve volném simulátoru"
+      ],
+      "5_truth_table": [
+        "Pravdivostní tabulky a ekvivalence",
+        "Až 6 proměnných a 4 výstupy najednou"
+      ],
+      "6_numbers": [
+        "Soustavy 2, 8, 10 a 16",
+        "Převody s celým postupem"
+      ],
+      "7_home": [
+        "Piš jako do sešitu",
+        "¬ · + ⊕ a všechny nástroje na jedno klepnutí"
+      ],
+      "8_learn": [
+        "Nauč se hradla a zákony",
+        "S příklady, které vyřešíš krok za krokem"
+      ]
+    },
+    "da": {
+      "1_solution": [
+        "Hvert trin med sin lov",
+        "Forenkl og forstå hvorfor: SOP, POS og kontrol"
+      ],
+      "2_karnaugh": [
+        "Karnaugh-kort med 2 til 5 variable",
+        "Farvede grupper og det minimale udtryk med det samme"
+      ],
+      "3_circuit": [
+        "Dit udtryk som kredsløb",
+        "Almindelige gates, kun NAND eller kun NOR"
+      ],
+      "4_simulator": [
+        "Byg og test kredsløb",
+        "Kontakter, LED'er og 7 gates i en fri simulator"
+      ],
+      "5_truth_table": [
+        "Sandhedstabeller og ækvivalens",
+        "Op til 6 variable og 4 udgange på én gang"
+      ],
+      "6_numbers": [
+        "Binær, oktal, decimal og hex",
+        "Omregninger med hele udregningen"
+      ],
+      "7_home": [
+        "Skriv som i dit hæfte",
+        "¬ · + ⊕ og alle dine værktøjer ét tryk væk"
+      ],
+      "8_learn": [
+        "Lær gates og love",
+        "Med eksempler, du kan løse trin for trin"
+      ]
+    },
+    "fi": {
+      "1_solution": [
+        "Jokainen vaihe ja sen laki",
+        "Sievennä ja ymmärrä miksi: SOP, POS ja tarkistus"
+      ],
+      "2_karnaugh": [
+        "Karnaugh'n kartat 2–5 muuttujalle",
+        "Väritetyt ryhmät ja minimaalinen lauseke heti"
+      ],
+      "3_circuit": [
+        "Lausekkeesi piiriksi",
+        "Tavalliset portit, pelkkä NAND tai pelkkä NOR"
+      ],
+      "4_simulator": [
+        "Rakenna ja testaa piirejä",
+        "Kytkimet, LEDit ja 7 porttia vapaassa simulaattorissa"
+      ],
+      "5_truth_table": [
+        "Totuustaulut ja ekvivalenssi",
+        "Jopa 6 muuttujaa ja 4 lähtöä kerralla"
+      ],
+      "6_numbers": [
+        "Binääri, oktaali, desimaali, heksa",
+        "Muunnokset välivaiheineen"
+      ],
+      "7_home": [
+        "Kirjoita kuin vihkoosi",
+        "¬ · + ⊕ ja kaikki työkalut yhdellä napautuksella"
+      ],
+      "8_learn": [
+        "Opi portit ja lait",
+        "Esimerkeillä, jotka ratkaiset vaihe vaiheelta"
+      ]
+    },
+    "he": {
+      "1_solution": [
+        "כל צעד, עם החוק שלו",
+        "פשטו והבינו למה: SOP, POS ובדיקה"
+      ],
+      "2_karnaugh": [
+        "מפות קרנו מ-2 עד 5 משתנים",
+        "קבוצות צבעוניות והביטוי המינימלי מיד"
+      ],
+      "3_circuit": [
+        "הביטוי שלכם הופך למעגל",
+        "שערים רגילים, רק NAND או רק NOR"
+      ],
+      "4_simulator": [
+        "בנו ובדקו מעגלים",
+        "מתגים, LED ו-7 שערים בסימולטור חופשי"
+      ],
+      "5_truth_table": [
+        "טבלאות אמת ושקילות",
+        "עד 6 משתנים ו-4 יציאות בבת אחת"
+      ],
+      "6_numbers": [
+        "בינארי, אוקטלי, עשרוני והקס",
+        "המרות עם דרך הפתרון המלאה"
+      ],
+      "7_home": [
+        "כתבו כמו במחברת",
+        "¬ · + ⊕ וכל הכלים במגע אחד"
+      ],
+      "8_learn": [
+        "למדו שערים וחוקים",
+        "עם דוגמאות לפתרון צעד אחר צעד"
+      ]
+    },
+    "ko": {
+      "1_solution": [
+        "단계마다 법칙까지",
+        "간소화하고 이유까지 이해: SOP, POS, 검증"
+      ],
+      "2_karnaugh": [
+        "카르노 맵 2~5 변수",
+        "색으로 구분한 그룹과 최소식을 바로"
+      ],
+      "3_circuit": [
+        "식을 회로로",
+        "기본 게이트, NAND만 또는 NOR만"
+      ],
+      "4_simulator": [
+        "회로를 만들고 테스트",
+        "스위치, LED, 7가지 게이트의 자유 시뮬레이터"
+      ],
+      "5_truth_table": [
+        "진리표와 동치",
+        "최대 6변수, 4출력을 한 번에"
+      ],
+      "6_numbers": [
+        "2진·8진·10진·16진",
+        "풀이 과정과 함께 진법 변환"
+      ],
+      "7_home": [
+        "노트에 쓰듯 입력",
+        "¬ · + ⊕ 와 모든 도구를 한 번의 탭으로"
+      ],
+      "8_learn": [
+        "게이트와 법칙 학습",
+        "단계별로 풀어 보는 예제와 함께"
+      ]
+    },
+    "sk": {
+      "1_solution": [
+        "Každý krok aj so zákonom",
+        "Zjednoduš a pochop prečo: SOP, POS a kontrola"
+      ],
+      "2_karnaugh": [
+        "Karnaughove mapy: 2 až 5 premenných",
+        "Farebné skupiny a minimálny výraz okamžite"
+      ],
+      "3_circuit": [
+        "Tvoj výraz ako obvod",
+        "Bežné hradlá, len NAND alebo len NOR"
+      ],
+      "4_simulator": [
+        "Zostav a otestuj obvody",
+        "Spínače, LED a 7 hradiel vo voľnom simulátore"
+      ],
+      "5_truth_table": [
+        "Pravdivostné tabuľky a ekvivalencia",
+        "Až 6 premenných a 4 výstupy naraz"
+      ],
+      "6_numbers": [
+        "Sústavy 2, 8, 10 a 16",
+        "Prevody s celým postupom"
+      ],
+      "7_home": [
+        "Píš ako do zošita",
+        "¬ · + ⊕ a všetky nástroje na jedno ťuknutie"
+      ],
+      "8_learn": [
+        "Nauč sa hradlá a zákony",
+        "S príkladmi, ktoré vyriešiš krok za krokom"
+      ]
+    }
+  }
+}

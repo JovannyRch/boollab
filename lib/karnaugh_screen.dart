@@ -254,61 +254,65 @@ class _KarnaughScreenState extends State<KarnaughScreen> {
                           color: Colors.white,
                           child: SizedBox(
                             width: _solution.variables.length == 5 ? 418 : 340,
-                            child: Table(
-                              border: TableBorder.all(
-                                color: const Color(0xFFE5E7EB),
-                              ),
-                              defaultVerticalAlignment:
-                                  TableCellVerticalAlignment.middle,
-                              children: [
-                                TableRow(
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFFF8F9FA),
-                                  ),
-                                  children: [
-                                    const _MapHeader('↓ / →'),
-                                    for (final code in columnCodes)
-                                      _MapHeader(code),
-                                  ],
+                            child: Directionality(
+                              // Tablas y mapas siempre de izquierda a derecha, también en hebreo.
+                              textDirection: TextDirection.ltr,
+                              child: Table(
+                                border: TableBorder.all(
+                                  color: const Color(0xFFE5E7EB),
                                 ),
-                                for (
-                                  var rowIndex = 0;
-                                  rowIndex < rowCodes.length;
-                                  rowIndex++
-                                )
+                                defaultVerticalAlignment:
+                                    TableCellVerticalAlignment.middle,
+                                children: [
                                   TableRow(
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFFF8F9FA),
+                                    ),
                                     children: [
-                                      _MapHeader(rowCodes[rowIndex]),
-                                      for (
-                                        var columnIndex = 0;
-                                        columnIndex < columnCodes.length;
-                                        columnIndex++
-                                      )
-                                        _MapCell(
-                                          minterm: int.parse(
-                                            '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
-                                            radix: 2,
-                                          ),
-                                          rowIndex: rowIndex,
-                                          columnIndex: columnIndex,
-                                          rowCodes: rowCodes,
-                                          columnCodes: columnCodes,
-                                          solution: _solution,
-                                          value:
-                                              _values[int.parse(
-                                                '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
-                                                radix: 2,
-                                              )],
-                                          onTap: () => _cycle(
-                                            int.parse(
+                                      const _MapHeader('↓ / →'),
+                                      for (final code in columnCodes)
+                                        _MapHeader(code),
+                                    ],
+                                  ),
+                                  for (
+                                    var rowIndex = 0;
+                                    rowIndex < rowCodes.length;
+                                    rowIndex++
+                                  )
+                                    TableRow(
+                                      children: [
+                                        _MapHeader(rowCodes[rowIndex]),
+                                        for (
+                                          var columnIndex = 0;
+                                          columnIndex < columnCodes.length;
+                                          columnIndex++
+                                        )
+                                          _MapCell(
+                                            minterm: int.parse(
                                               '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
                                               radix: 2,
                                             ),
+                                            rowIndex: rowIndex,
+                                            columnIndex: columnIndex,
+                                            rowCodes: rowCodes,
+                                            columnCodes: columnCodes,
+                                            solution: _solution,
+                                            value:
+                                                _values[int.parse(
+                                                  '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
+                                                  radix: 2,
+                                                )],
+                                            onTap: () => _cycle(
+                                              int.parse(
+                                                '${columnCodes[columnIndex]}${rowCodes[rowIndex]}',
+                                                radix: 2,
+                                              ),
+                                            ),
                                           ),
-                                        ),
-                                    ],
-                                  ),
-                              ],
+                                      ],
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
                         ),

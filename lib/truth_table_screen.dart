@@ -131,6 +131,8 @@ class _ExpressionsTabState extends State<_ExpressionsTab>
       children: [
         for (var i = 0; i < _fields.length; i++) ...[
           TextField(
+            // Fórmulas y números se escriben de izquierda a derecha.
+            textDirection: TextDirection.ltr,
             controller: _fields[i],
             textCapitalization: TextCapitalization.characters,
             decoration: InputDecoration(

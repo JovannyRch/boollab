@@ -1,0 +1,1 @@
+Forenkl booleske udtryk trin for trin, med Karnaugh-kort og logiske kredsløb.

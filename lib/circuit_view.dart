@@ -441,7 +441,14 @@ class CircuitPainter extends CustomPainter {
     final painter = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(fontSize: size, fontWeight: weight, color: color),
+        // Roboto explícita: igual que la del sistema en Android, y así las
+        // capturas de Play (sin fuentes del sistema) también la dibujan.
+        style: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: size,
+          fontWeight: weight,
+          color: color,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

@@ -1,0 +1,43 @@
+BoolLab vyřeší tvoje příklady z Booleovy algebry a ukáže, jak se k výsledku dojde, takže se z něj můžeš učit, a ne ho jen opisovat.
+
+ZJEDNODUŠOVÁNÍ KROK ZA KROKEM
+• Každý krok uvádí použitý zákon: identita, komplement, absorpce, De Morganovy zákony, konsenzus, distributivita a další, a zvýrazní část, která se mění.
+• Minimální součet součinů (SOP) a součin součtů (POS) s vysvětlenou metodou Quine–McCluskey.
+• Výsledek se ověřuje pravdivostní tabulkou pro všechny kombinace.
+
+KARNAUGHOVY MAPY
+• 2 až 5 proměnných, v pořadí Grayova kódu.
+• Nastav buňky na 0, 1 nebo X (na hodnotě nezáleží) a hned uvidíš smyčky a minimální výraz.
+• Přepínání mezi SOP a POS.
+
+PRAVDIVOSTNÍ TABULKY
+• Až 6 proměnných a až 4 výrazy najednou.
+• Ověření, zda jsou dva výrazy ekvivalentní.
+• Upravitelná tabulka: nastav výstupy a získej Σm, ΠM a minimální formy.
+
+LOGICKÉ OBVODY
+• Převeď výraz na obvod se standardními logickými hradly, jen z NAND nebo jen z NOR.
+• Uvidíš, kolik hradel a vstupů obvod používá.
+• Simuluj ho přepínači a sleduj, jak se mění výstup.
+
+VOLNÝ SIMULÁTOR
+Sestav si vlastní obvody z přepínačů, LED a hradel NOT, AND, OR, XOR, NAND, NOR a XNOR. Vše se ukládá automaticky.
+
+ČÍSELNÉ SOUSTAVY
+• Převody mezi dvojkovou, osmičkovou, desítkovou a šestnáctkovou soustavou s celým postupem.
+• Dvojkový doplněk v 8, 16 a 32 bitech.
+• Sčítání, odčítání, násobení, dělení a bitové operace.
+
+UČ SE
+Hradla, zákony s příklady k procvičení a zápis, který aplikace přijímá.
+
+PIŠ JAKO DO SEŠITU
+NOT: ¬ ! ~ '   AND: · * & nebo písmena vedle sebe (AB)   OR: +   XOR: ⊕ ^
+
+SDÍLEJ VÝSLEDKY
+Pošli řešení, mapu, tabulku nebo obvod jako text nebo obrázek.
+
+BEZ REKLAM A OFFLINE
+Vše se počítá v telefonu. Nepotřebuješ účet ani internet a historie zůstává v tvém zařízení.
+
+Dostupné v 16 jazycích: čeština, angličtina, španělština, portugalština, francouzština, němčina, italština, ruština, čínština, japonština, korejština, hindština, hebrejština, slovenština, dánština a finština.
